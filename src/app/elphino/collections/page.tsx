@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 
 import { CollectionsCatalog } from "@/components/elphino/collections/catalog";
 import { ElphinoScrollExperience } from "@/components/elphino/collections/scroll-experience";
-import { Header } from "@/components/home/header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { getElphinoCatalogProducts } from "@/services/catalog";
 
@@ -19,7 +18,6 @@ export default async function ElphinoCollectionsPage({ searchParams }: PageProps
 
   return (
     <main className="min-h-screen overflow-x-clip bg-[#070808] text-white">
-      <Header active="Elphino" />
       <ElphinoScrollExperience />
       <CollectionsCatalog initialFilters={initialFilters} products={products} />
       <SiteFooter />
