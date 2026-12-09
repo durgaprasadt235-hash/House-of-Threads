@@ -127,7 +127,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   filter: drop-shadow(0 2px 8px rgb(0 0 0 / 55%));
 }
 .brand-logo-compact { width: min(220px, 44vw); height: min(104px, 21vw); }
-.brand-logo-compact.brand-logo-walker { width: min(238px, 46vw); height: min(118px, 23vw); margin-block: -7px; }
+.brand-logo-compact.brand-logo-walker { width: min(238px, 46vw); height: min(104px, 21vw); margin-block: 0; }
 .elphino-logo-trigger,
 .elphino-logo-body,
 .elphino-trunk-layer,

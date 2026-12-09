@@ -48,7 +48,7 @@ export function Hero() {
         <div aria-hidden="true" className="hero-ornament mt-7 flex items-center gap-5 text-[#d5a25d]"><span className="h-px w-16 bg-[#d5a25d]/80" /><span className="stitch-knot" /><span className="h-px w-16 bg-[#d5a25d]/80" /></div>
         <div className="brand-selectors mt-10 flex w-full items-stretch lg:mt-7" id="brands">
           <BrandPanel brand="elphino" cta="Explore Elphino" statement="Creative. Expressive. Fearless." />
-          <span aria-hidden="true" className="w-px shrink-0 self-stretch bg-white/25" />
+          <span aria-hidden="true" className="my-2 w-px shrink-0 self-stretch bg-white/25" />
           <BrandPanel brand="walker" cta="Explore Walker" statement="Clean. Classic. Confident." />
         </div>
       </div>
