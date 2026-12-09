@@ -239,6 +239,15 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @keyframes stitch-draw { to { transform: scaleX(1); } }
 @keyframes elphino-drift { from { object-position: 42% 40%; } to { object-position: 42% 42%; } }
 @keyframes walker-drift { from { object-position: 58% 44%; } to { object-position: 58% 42%; } }
+@keyframes slide-kenburns { from { transform: scale(1.08) translateY(0); } to { transform: scale(1.18) translateY(-2%); } }
+@keyframes slide-rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slide-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.slide-kenburns { animation: slide-kenburns 5s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.slide-rise { opacity: 0; animation: slide-rise 800ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.slide-progress-fill { transform-origin: left; animation: slide-progress linear forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .slide-kenburns, .slide-rise, .slide-progress-fill { animation: none !important; opacity: 1; transform: none; }
+}
 
 .elphino-collections-hero { background: #070808; }
 .elphino-catalog-drift { animation: catalog-drift 16s ease-in-out infinite alternate; }

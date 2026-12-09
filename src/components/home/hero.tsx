@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { BrandPanel } from "@/components/home/brand-panel";
@@ -136,53 +136,85 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Creative live slides — take the hero's place after 3.5s, then rotate */}
+      {/* Creative live slides — editorial campaign style, take the hero's place after 3.5s */}
       {slides.map((slide, index) => {
         const visible = active === index + 1;
         return (
           <article
             aria-hidden={!visible}
-            className={`absolute inset-x-0 bottom-0 top-[78px] transition-all duration-700 ease-out lg:top-[92px] ${visible ? "z-10 translate-x-0 opacity-100" : "pointer-events-none translate-x-10 opacity-0"}`}
+            className={`absolute inset-x-0 bottom-0 top-[78px] overflow-hidden transition-all duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] lg:top-[92px] ${visible ? "z-10 translate-x-0 opacity-100" : "pointer-events-none translate-x-16 opacity-0"}`}
             key={slide.eyebrow}
           >
-            <Image alt={slide.alt} className={`object-cover ${slide.position}`} fill loading={index === 0 ? "eager" : "lazy"} sizes="100vw" src={slide.image} />
-            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-black/10" />
-            <div className="relative z-10 flex h-full flex-col items-center justify-end px-6 pb-16 text-center sm:px-10 lg:pb-20">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.34em] text-[#e5b979]">{slide.eyebrow}</p>
-              <h2 className="mt-3 max-w-2xl text-balance font-serif text-[clamp(2rem,9vw,3.8rem)] leading-[1.02] text-[#fffdfa]">{slide.title}</h2>
-              <p className="mt-3 max-w-md text-sm leading-6 text-white/78">{slide.copy}</p>
-              <Link
-                className="group mt-6 inline-flex min-h-12 items-center gap-3 border border-[#d5a25d] bg-black/30 px-7 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#e5b979] backdrop-blur-sm transition-colors hover:bg-[#d5a25d] hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d5a25d]"
-                href={slide.href}
-                tabIndex={visible ? 0 : -1}
-              >
-                {slide.cta}<ArrowRight aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
+            {/* Ambient backdrop from the slide image itself */}
+            <div aria-hidden="true" className="absolute inset-0 bg-[#070808]">
+              <Image alt="" className="scale-150 object-cover opacity-35 blur-3xl" fill loading="lazy" sizes="100vw" src={slide.image} />
+              <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/35 to-black" />
             </div>
+            {/* Ghost brand word */}
+            <span aria-hidden="true" className="pointer-events-none absolute -right-2 top-14 select-none font-serif text-[24vw] leading-none tracking-tight text-white/[0.05] lg:text-[13rem]">
+              {slide.eyebrow.split(" ").at(-1)}
+            </span>
+            {/* Image card */}
+            <div className="absolute right-0 top-12 h-[58%] w-[80%] overflow-hidden rounded-l-[2rem] shadow-[0_40px_80px_rgba(0,0,0,0.55)] sm:w-[62%] lg:right-16 lg:top-16 lg:h-[72%] lg:w-[46%] lg:rounded-[2rem]">
+              <Image
+                alt={slide.alt}
+                className={`object-cover ${slide.position} ${visible ? "slide-kenburns" : ""}`}
+                fill
+                key={visible ? `on-${active}` : "off"}
+                loading={index === 0 ? "eager" : "lazy"}
+                sizes="(min-width: 1024px) 46vw, 80vw"
+                src={slide.image}
+              />
+              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
+            </div>
+            {/* Copy block */}
+            {visible && (
+              <div className="relative z-10 flex h-full flex-col justify-end px-6 pb-14 sm:px-10 lg:justify-center lg:px-16 lg:pb-0" key={`copy-${active}`}>
+                <p className="slide-rise flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.34em] text-[#e5b979]" style={{ animationDelay: "80ms" }}>
+                  <span aria-hidden="true" className="h-px w-10 bg-[#d5a25d]" />
+                  {slide.eyebrow}
+                  <span className="tracking-[0.2em] text-white/45">{String(index + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}</span>
+                </p>
+                <h2 className="slide-rise mt-4 max-w-[16ch] font-serif text-[clamp(2.4rem,10vw,4.4rem)] leading-[1.02] text-[#fffdfa]" style={{ animationDelay: "180ms" }}>{slide.title}</h2>
+                <p className="slide-rise mt-3 max-w-sm text-sm leading-6 text-white/72" style={{ animationDelay: "300ms" }}>{slide.copy}</p>
+                <div className="slide-rise mt-7" style={{ animationDelay: "420ms" }}>
+                  <Link
+                    className="group inline-flex min-h-12 items-center gap-3 rounded-full bg-[#d5a25d] px-7 text-[11px] font-semibold uppercase tracking-[0.18em] text-black transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d5a25d]"
+                    href={slide.href}
+                    tabIndex={visible ? 0 : -1}
+                  >
+                    {slide.cta}<ArrowRight aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </Link>
+                </div>
+              </div>
+            )}
           </article>
         );
       })}
 
-      {/* Slide controls */}
-      <div className="absolute inset-x-0 bottom-4 z-20 flex items-center justify-center gap-4">
-        <button aria-label="Previous slide" className="grid size-9 place-items-center rounded-full border border-white/25 bg-black/35 text-white/85 backdrop-blur-sm transition-colors hover:border-[#d5a25d] hover:text-[#e5b979]" onClick={() => goTo(active - 1)} type="button">
-          <ArrowLeft aria-hidden="true" className="size-4" />
-        </button>
-        <div className="flex items-center gap-2">
-          {Array.from({ length: totalSlides }).map((_, index) => (
-            <button
-              aria-label={index === 0 ? "Show main home hero" : `Show slide ${index}: ${slides[index - 1].eyebrow}`}
-              aria-current={active === index}
-              className={`h-1.5 rounded-full transition-all duration-500 ${active === index ? "w-8 bg-[#d5a25d]" : "w-3 bg-white/35 hover:bg-white/60"}`}
-              key={index}
-              onClick={() => goTo(index)}
-              type="button"
-            />
-          ))}
-        </div>
-        <button aria-label="Next slide" className="grid size-9 place-items-center rounded-full border border-white/25 bg-black/35 text-white/85 backdrop-blur-sm transition-colors hover:border-[#d5a25d] hover:text-[#e5b979]" onClick={() => goTo(active + 1)} type="button">
-          <ArrowRight aria-hidden="true" className="size-4" />
-        </button>
+      {/* Story-style progress segments */}
+      <div className="absolute inset-x-5 bottom-2 z-20 flex gap-1.5 sm:inset-x-8 lg:inset-x-16">
+        {Array.from({ length: totalSlides }).map((_, index) => (
+          <button
+            aria-current={active === index}
+            aria-label={index === 0 ? "Show main home hero" : `Show slide ${index}: ${slides[index - 1].eyebrow}`}
+            className="group flex h-6 flex-1 items-center"
+            key={index}
+            onClick={() => goTo(index)}
+            type="button"
+          >
+            <span className="block h-[3px] w-full overflow-hidden rounded-full bg-white/22">
+              {index < active && <span className="block h-full w-full bg-[#d5a25d]" />}
+              {index === active && (
+                <span
+                  className="slide-progress-fill block h-full w-full bg-[#d5a25d]"
+                  key={`progress-${active}`}
+                  style={{ animationDuration: active === 0 ? "3500ms" : "4000ms", animationPlayState: paused ? "paused" : "running" }}
+                />
+              )}
+            </span>
+          </button>
+        ))}
       </div>
     </section>
   );
