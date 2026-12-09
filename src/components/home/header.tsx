@@ -1,6 +1,6 @@
 "use client";
 
-import { Brush, ChevronDown, Heart, MapPin, Menu, Search, Shirt, ShoppingBag, UserRound, X } from "lucide-react";
+import { Brush, ChevronDown, Heart, Home, MapPin, Menu, Search, Shirt, ShoppingBag, UserRound, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -54,6 +54,10 @@ export function Header({ active }: { active?: string }) {
             <Image alt={isElphino ? "Elphino" : "The Walker Company"} className="object-contain" fill priority sizes="(min-width: 1024px) 142px, 122px" src={isElphino ? "/images/brands/elphino-logo-transparent-v2.png" : "/images/brands/walker-company-logo-transparent-v2.png"} />
           </Link>
         ) : <Monogram compact />}
+        <Link aria-label="Home" className="ml-4 flex items-center gap-4 text-[#d5a25d] lg:hidden" href="/">
+          <span aria-hidden="true" className="h-9 w-px bg-white/20" />
+          <Home className="size-6 stroke-[1.6]" />
+        </Link>
         <nav aria-label="Primary navigation" className="ml-10 hidden h-full items-center gap-8 lg:flex xl:ml-14 xl:gap-11">
           {isBrandPage ? <Link className="nav-link" href="/">Home</Link> : <Link className="nav-link" href={navigation[0].href}>{navigation[0].label}</Link>}
           <div className="group relative flex h-full items-center" onMouseLeave={() => setElphinoOpen(false)}>
