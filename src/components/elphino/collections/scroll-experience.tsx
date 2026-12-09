@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
 import { useEffect, useRef, useState, type RefObject } from "react";
 
-const ACCENT = "#ec1c74";
+const ACCENT = "#b67f3a";
 
 const looks = [
   {
