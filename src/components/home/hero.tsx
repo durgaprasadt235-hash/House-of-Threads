@@ -20,8 +20,9 @@ const slides = [
     href: "/elphino/collections",
     image: "/images/home/elphino-hero.png",
     alt: "Man wearing expressive black graphic menswear in an urban setting",
-    position: "object-[42%_30%]",
+    position: "object-[42%_12%]",
     word: "ELPHINO",
+    fit: "portrait",
     spec: "GRAPHIC SERIES · STREET EDIT",
     theme: "radial-gradient(120% 90% at 85% 0%, #5a1f14 0%, #2a100c 45%, #0a0707 100%)",
   },
@@ -33,8 +34,9 @@ const slides = [
     href: "/walker",
     image: "/images/home/walker-hero.png",
     alt: "Man wearing refined taupe smart-casual menswear beside modern architecture",
-    position: "object-[58%_30%]",
+    position: "object-[58%_12%]",
     word: "WALKER",
+    fit: "portrait",
     spec: "TAILORED LAYERS · EVERYDAY CLASSICS",
     theme: "radial-gradient(120% 90% at 85% 0%, #4a3a28 0%, #241b12 45%, #0a0806 100%)",
   },
@@ -48,6 +50,7 @@ const slides = [
     alt: "Elphino designer graphic shirts",
     position: "object-center",
     word: "DESIGNER",
+    fit: "wide",
     spec: "STATEMENT ART · PREMIUM ESSENTIALS",
     theme: "radial-gradient(120% 90% at 85% 0%, #0f3d36 0%, #08211d 45%, #050a09 100%)",
   },
@@ -57,10 +60,11 @@ const slides = [
     copy: "Theme concepts inspired by places, states and the stories they carry.",
     cta: "Explore Themes",
     href: "/elphino/designer-themes",
-    image: "/assets/elphino/states/new-york/hero.webp",
-    alt: "Elphino New York designer theme artwork",
+    image: "/assets/elphino/states/new-york/01-concrete-jungle-v3.webp",
+    alt: "Elphino New York Concrete Jungle designer t-shirt",
     position: "object-center",
     word: "THEMES",
+    fit: "portrait",
     spec: "STATE STORIES · LIMITED CONCEPTS",
     theme: "radial-gradient(120% 90% at 85% 0%, #232a5e 0%, #121736 45%, #06070f 100%)",
   },
@@ -206,7 +210,9 @@ export function Hero() {
             </div>
 
             {/* Image card breaking an outline frame */}
-            <div className="absolute right-5 top-24 z-[2] h-[52%] w-[72%] sm:right-10 sm:w-[54%] lg:right-24 lg:top-28 lg:h-[68%] lg:w-[40%]">
+            <div className={slide.fit === "wide"
+              ? "absolute inset-x-5 top-32 z-[2] aspect-[1500/575] sm:inset-x-10 lg:left-auto lg:right-16 lg:top-40 lg:w-[52%]"
+              : "absolute right-5 top-24 z-[2] aspect-[4/5] w-[60%] max-w-[340px] sm:right-10 sm:w-[44%] lg:right-24 lg:top-24 lg:w-[30%] lg:max-w-[420px]"}>
               <div aria-hidden="true" className="absolute -left-4 -top-4 h-full w-full rounded-[2rem] border border-white/25" />
               <div className={`relative h-full w-full overflow-hidden rounded-[2rem] shadow-[0_50px_90px_rgba(0,0,0,0.6)] ${visible ? "slide-clip-in" : ""}`} key={visible ? `card-${active}` : "card-off"}>
                 <Image
@@ -215,7 +221,8 @@ export function Hero() {
                   fill
                   key={visible ? `img-${active}` : "img-off"}
                   loading={index === 0 ? "eager" : "lazy"}
-                  sizes="(min-width: 1024px) 40vw, 72vw"
+                  quality={95}
+                  sizes="(min-width: 1024px) 52vw, 100vw"
                   src={slide.image}
                 />
                 <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
