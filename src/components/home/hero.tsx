@@ -38,15 +38,15 @@ export function Hero() {
         <div className="pointer-events-none absolute inset-x-[30%] inset-y-0 bg-[radial-gradient(ellipse_at_center,rgba(23,25,24,.42),rgba(5,6,6,.86)_72%)]" />
       </div>
 
-      <div className="hero-center relative z-10 mx-auto flex w-full max-w-[720px] flex-col items-center px-4 pb-16 pt-8 text-center sm:px-8 sm:pt-14 lg:min-h-[688px] lg:max-w-[650px] lg:justify-center lg:px-8 lg:pb-10 lg:pt-8 xl:max-w-[720px]">
+      <div className="hero-center relative z-10 mx-auto flex w-full max-w-[720px] flex-col items-center px-4 pb-10 pt-6 text-center sm:px-8 sm:pt-14 lg:min-h-[688px] lg:max-w-[650px] lg:justify-center lg:px-8 lg:pb-10 lg:pt-8 xl:max-w-[720px]">
         <div className="hero-identity flex flex-col items-center">
           <Monogram compact />
           <p className="mt-2 font-serif text-[15px] uppercase tracking-[0.35em] text-white/90 sm:text-lg lg:text-xl xl:text-[1.35rem]">The Outfit Co.</p>
-          <span className="gold-stitch mt-5 h-px w-16 bg-[#d5a25d]" />
+          <span className="gold-stitch mt-3 h-px w-16 bg-[#d5a25d]" />
         </div>
-        <h1 className="hero-title mt-7 text-balance font-serif text-[clamp(3.2rem,14vw,4.6rem)] leading-[0.98] tracking-[-0.025em] text-[#fffdfa] sm:max-w-[680px] lg:mt-6 lg:text-[clamp(3.5rem,4.6vw,5rem)] xl:leading-[0.95]" id="hero-heading">Everyday<br />& Beyond.</h1>
-        <div aria-hidden="true" className="hero-ornament mt-7 flex items-center gap-5 text-[#d5a25d]"><span className="h-px w-16 bg-[#d5a25d]/80" /><span className="stitch-knot" /><span className="h-px w-16 bg-[#d5a25d]/80" /></div>
-        <div className="brand-selectors mt-10 flex w-full items-stretch lg:mt-7" id="brands">
+        <h1 className="hero-title mt-5 text-balance font-serif text-[clamp(3.2rem,14vw,4.6rem)] leading-[0.98] tracking-[-0.025em] text-[#fffdfa] sm:max-w-[680px] lg:mt-6 lg:text-[clamp(3.5rem,4.6vw,5rem)] xl:leading-[0.95]" id="hero-heading">Everyday<br />& Beyond.</h1>
+        <div aria-hidden="true" className="hero-ornament mt-5 flex items-center gap-5 text-[#d5a25d]"><span className="h-px w-16 bg-[#d5a25d]/80" /><span className="stitch-knot" /><span className="h-px w-16 bg-[#d5a25d]/80" /></div>
+        <div className="brand-selectors mt-6 flex w-full items-stretch lg:mt-7" id="brands">
           <BrandPanel brand="elphino" cta="Explore Elphino" statement="Creative. Expressive. Fearless." />
           <span aria-hidden="true" className="my-2 w-px shrink-0 self-stretch bg-white/25" />
           <BrandPanel brand="walker" cta="Explore Walker" statement="Clean. Classic. Confident." />
