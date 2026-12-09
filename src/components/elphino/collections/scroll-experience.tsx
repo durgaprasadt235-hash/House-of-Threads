@@ -205,10 +205,10 @@ export function ElphinoScrollExperience() {
           ))}
 
           {/* Pinned model, outfit morphs with scroll */}
-          <div className="relative z-10 mx-auto aspect-[3/4] h-[68svh] max-w-[86vw] overflow-hidden rounded-[2rem] shadow-[0_50px_100px_rgba(60,45,20,0.35)] sm:h-[76svh]">
+          <div className="relative z-10 mx-auto mb-[30svh] aspect-[3/4] h-[56svh] max-w-[82vw] overflow-hidden rounded-[2rem] shadow-[0_50px_100px_rgba(60,45,20,0.35)] sm:mb-0 sm:h-[76svh]">
             {looks.map((item, index) => {
               const distance = Math.abs(stageFloat - index);
-              const opacity = clamp(1 - distance * 1.6);
+              const opacity = clamp(1 - distance * 2.4);
               return (
                 <div
                   aria-hidden={index !== activeLook}
@@ -217,7 +217,7 @@ export function ElphinoScrollExperience() {
                   style={{
                     opacity,
                     transform: `scale(${1.06 - clamp(1 - distance) * 0.06})`,
-                    filter: `blur(${clamp(distance - 0.35) * 10}px)`,
+                    filter: `blur(${clamp(distance - 0.45) * 6}px)`,
                   }}
                 >
                   <Image alt={item.alt} className="object-cover object-top" fill quality={95} sizes="(min-width: 640px) 55vh, 86vw" src={item.image} />
@@ -258,18 +258,18 @@ export function ElphinoScrollExperience() {
 
           {/* Right HUD — selected look */}
           <div
-            className="absolute bottom-24 right-4 z-20 w-[min(72vw,300px)] rounded-3xl border border-black/8 bg-white/85 p-5 backdrop-blur-md transition-all duration-700 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 lg:right-10"
+            className="absolute inset-x-4 bottom-5 z-20 rounded-3xl border border-black/8 bg-white/88 p-4 backdrop-blur-md transition-all duration-700 sm:inset-x-auto sm:bottom-auto sm:right-4 sm:top-1/2 sm:w-[300px] sm:-translate-y-1/2 sm:p-5 lg:right-10"
             key={look.id}
             style={{ opacity: rackBuild }}
           >
             <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#b67f3a]">Selected look</p>
-            <h2 className="mt-2 font-serif text-3xl leading-tight">
-              <span className="italic">{look.titleA}</span> <span className="font-sans text-[26px] font-bold uppercase tracking-tight">{look.titleB}</span>
+            <h2 className="mt-1.5 font-serif text-2xl leading-tight sm:mt-2 sm:text-3xl">
+              <span className="italic">{look.titleA}</span> <span className="font-sans text-[21px] font-bold uppercase tracking-tight sm:text-[26px]">{look.titleB}</span>
             </h2>
-            <span aria-hidden="true" className="mt-3 block h-px w-full bg-black/12" />
-            <p className="mt-3 text-sm leading-6 text-black/62">{look.copy}</p>
+            <span aria-hidden="true" className="mt-2.5 block h-px w-full bg-black/12 sm:mt-3" />
+            <p className="mt-2.5 text-[13px] leading-5 text-black/62 sm:mt-3 sm:text-sm sm:leading-6">{look.copy}</p>
             <Link
-              className="mt-4 inline-flex min-h-11 items-center gap-2 bg-[#171512] px-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#b67f3a]"
+              className="mt-3.5 inline-flex min-h-10 items-center gap-2 bg-[#171512] px-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#b67f3a] sm:mt-4 sm:min-h-11"
               href={`/try-on`}
             >
               Try it on <ArrowRight aria-hidden="true" className="size-3.5" />
