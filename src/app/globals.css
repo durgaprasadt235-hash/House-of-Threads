@@ -246,7 +246,17 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .slide-rise { opacity: 0; animation: slide-rise 800ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 .slide-progress-fill { transform-origin: left; animation: slide-progress linear forwards; }
 @media (prefers-reduced-motion: reduce) {
-  .slide-kenburns, .slide-rise, .slide-progress-fill { animation: none !important; opacity: 1; transform: none; }
+  .slide-kenburns, .slide-rise, .slide-progress-fill, .slide-word-in, .slide-float, .slide-clip-in { animation: none !important; opacity: 1; transform: none; clip-path: none; }
+}
+@keyframes slide-word-in { from { opacity: 0; transform: translateX(6%); letter-spacing: 0.04em; } to { opacity: 1; transform: translateX(0); letter-spacing: -0.01em; } }
+@keyframes slide-float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-14px) rotate(8deg); } }
+@keyframes slide-clip-in { from { clip-path: inset(0 0 100% 0 round 2rem); } to { clip-path: inset(0 0 0% 0 round 2rem); } }
+.slide-word-in { animation: slide-word-in 1100ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.slide-float { animation: slide-float 5s ease-in-out infinite; }
+.slide-clip-in { animation: slide-clip-in 1000ms cubic-bezier(0.76, 0, 0.24, 1) both; }
+.slide-ghost-word {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 253, 250, 0.28);
 }
 
 .elphino-collections-hero { background: #070808; }

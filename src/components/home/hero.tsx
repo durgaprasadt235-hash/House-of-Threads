@@ -21,6 +21,9 @@ const slides = [
     image: "/images/home/elphino-hero.png",
     alt: "Man wearing expressive black graphic menswear in an urban setting",
     position: "object-[42%_30%]",
+    word: "ELPHINO",
+    spec: "GRAPHIC SERIES · STREET EDIT",
+    theme: "radial-gradient(120% 90% at 85% 0%, #5a1f14 0%, #2a100c 45%, #0a0707 100%)",
   },
   {
     eyebrow: "The Walker Company",
@@ -31,6 +34,9 @@ const slides = [
     image: "/images/home/walker-hero.png",
     alt: "Man wearing refined taupe smart-casual menswear beside modern architecture",
     position: "object-[58%_30%]",
+    word: "WALKER",
+    spec: "TAILORED LAYERS · EVERYDAY CLASSICS",
+    theme: "radial-gradient(120% 90% at 85% 0%, #4a3a28 0%, #241b12 45%, #0a0806 100%)",
   },
   {
     eyebrow: "Elphino Designer",
@@ -41,6 +47,9 @@ const slides = [
     image: "/assets/elphino/designer-landing/hero-shirts.webp",
     alt: "Elphino designer graphic shirts",
     position: "object-center",
+    word: "DESIGNER",
+    spec: "STATEMENT ART · PREMIUM ESSENTIALS",
+    theme: "radial-gradient(120% 90% at 85% 0%, #0f3d36 0%, #08211d 45%, #050a09 100%)",
   },
   {
     eyebrow: "Designer Themes",
@@ -51,10 +60,23 @@ const slides = [
     image: "/assets/elphino/states/new-york/hero.webp",
     alt: "Elphino New York designer theme artwork",
     position: "object-center",
+    word: "THEMES",
+    spec: "STATE STORIES · LIMITED CONCEPTS",
+    theme: "radial-gradient(120% 90% at 85% 0%, #232a5e 0%, #121736 45%, #06070f 100%)",
   },
 ];
 
 const totalSlides = slides.length + 1; // approved hero + creative slides
+
+const particles = [
+  { left: "8%", top: "18%", size: 7, delay: "0s", depth: 14 },
+  { left: "18%", top: "34%", size: 4, delay: "0.8s", depth: 24 },
+  { left: "46%", top: "14%", size: 5, delay: "1.6s", depth: 10 },
+  { left: "62%", top: "26%", size: 8, delay: "0.4s", depth: 18 },
+  { left: "88%", top: "16%", size: 4, delay: "1.2s", depth: 26 },
+  { left: "36%", top: "52%", size: 4, delay: "2s", depth: 20 },
+  { left: "74%", top: "62%", size: 6, delay: "0.6s", depth: 12 },
+];
 
 export function Hero() {
   const heroRef = useRef<HTMLElement>(null);
@@ -136,48 +158,82 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Creative live slides — editorial campaign style, take the hero's place after 3.5s */}
+      {/* Creative live slides — reel-style: color theme morph, giant type behind image, floating particles, HUD */}
       {slides.map((slide, index) => {
         const visible = active === index + 1;
         return (
           <article
             aria-hidden={!visible}
-            className={`absolute inset-x-0 bottom-0 top-[78px] overflow-hidden transition-all duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] lg:top-[92px] ${visible ? "z-10 translate-x-0 opacity-100" : "pointer-events-none translate-x-16 opacity-0"}`}
+            className={`absolute inset-x-0 bottom-0 top-[78px] overflow-hidden transition-opacity duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] lg:top-[92px] ${visible ? "z-10 opacity-100" : "pointer-events-none opacity-0"}`}
             key={slide.eyebrow}
+            style={{ background: slide.theme }}
           >
-            {/* Ambient backdrop from the slide image itself */}
-            <div aria-hidden="true" className="absolute inset-0 bg-[#070808]">
-              <Image alt="" className="scale-150 object-cover opacity-35 blur-3xl" fill loading="lazy" sizes="100vw" src={slide.image} />
-              <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/35 to-black" />
+            {/* Ambient glow from the slide image */}
+            <div aria-hidden="true" className="absolute inset-0">
+              <Image alt="" className="scale-150 object-cover opacity-25 blur-3xl" fill loading="lazy" sizes="100vw" src={slide.image} />
+              <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-black/80" />
             </div>
-            {/* Ghost brand word */}
-            <span aria-hidden="true" className="pointer-events-none absolute -right-2 top-14 select-none font-serif text-[24vw] leading-none tracking-tight text-white/[0.05] lg:text-[13rem]">
-              {slide.eyebrow.split(" ").at(-1)}
-            </span>
-            {/* Image card */}
-            <div className="absolute right-0 top-12 h-[58%] w-[80%] overflow-hidden rounded-l-[2rem] shadow-[0_40px_80px_rgba(0,0,0,0.55)] sm:w-[62%] lg:right-16 lg:top-16 lg:h-[72%] lg:w-[46%] lg:rounded-[2rem]">
-              <Image
-                alt={slide.alt}
-                className={`object-cover ${slide.position} ${visible ? "slide-kenburns" : ""}`}
-                fill
-                key={visible ? `on-${active}` : "off"}
-                loading={index === 0 ? "eager" : "lazy"}
-                sizes="(min-width: 1024px) 46vw, 80vw"
-                src={slide.image}
-              />
-              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
-            </div>
-            {/* Copy block */}
+
+            {/* Giant outline word behind the image */}
             {visible && (
-              <div className="relative z-10 flex h-full flex-col justify-end px-6 pb-14 sm:px-10 lg:justify-center lg:px-16 lg:pb-0" key={`copy-${active}`}>
-                <p className="slide-rise flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.34em] text-[#e5b979]" style={{ animationDelay: "80ms" }}>
+              <span
+                aria-hidden="true"
+                className="slide-ghost-word slide-word-in pointer-events-none absolute inset-x-0 top-10 z-[1] select-none whitespace-nowrap text-center font-serif text-[21vw] font-semibold leading-none lg:top-14 lg:text-[12.5rem]"
+                key={`word-${active}`}
+              >
+                {slide.word}
+              </span>
+            )}
+
+            {/* Floating gold particles with pointer parallax */}
+            <div aria-hidden="true" className="absolute inset-0 z-[3]">
+              {particles.map((particle, particleIndex) => (
+                <span
+                  className="absolute"
+                  key={particleIndex}
+                  style={{
+                    left: particle.left,
+                    top: particle.top,
+                    transform: `translate(calc(var(--pointer-x, 0) * ${particle.depth}px), calc(var(--pointer-y, 0) * ${particle.depth}px))`,
+                  }}
+                >
+                  <span
+                    className="slide-float block rounded-full bg-[#e5b979] shadow-[0_0_18px_rgba(229,185,121,0.8)]"
+                    style={{ width: particle.size, height: particle.size, animationDelay: particle.delay, opacity: 0.85 }}
+                  />
+                </span>
+              ))}
+            </div>
+
+            {/* Image card breaking an outline frame */}
+            <div className="absolute right-5 top-24 z-[2] h-[52%] w-[72%] sm:right-10 sm:w-[54%] lg:right-24 lg:top-28 lg:h-[68%] lg:w-[40%]">
+              <div aria-hidden="true" className="absolute -left-4 -top-4 h-full w-full rounded-[2rem] border border-white/25" />
+              <div className={`relative h-full w-full overflow-hidden rounded-[2rem] shadow-[0_50px_90px_rgba(0,0,0,0.6)] ${visible ? "slide-clip-in" : ""}`} key={visible ? `card-${active}` : "card-off"}>
+                <Image
+                  alt={slide.alt}
+                  className={`object-cover ${slide.position} ${visible ? "slide-kenburns" : ""}`}
+                  fill
+                  key={visible ? `img-${active}` : "img-off"}
+                  loading={index === 0 ? "eager" : "lazy"}
+                  sizes="(min-width: 1024px) 40vw, 72vw"
+                  src={slide.image}
+                />
+                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+              </div>
+            </div>
+
+            {/* Foreground copy with masked line reveals */}
+            {visible && (
+              <div className="relative z-[4] flex h-full flex-col justify-end px-6 pb-16 sm:px-10 lg:justify-center lg:px-16 lg:pb-0" key={`copy-${active}`}>
+                <p className="slide-rise flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.34em] text-[#e5b979]" style={{ animationDelay: "100ms" }}>
                   <span aria-hidden="true" className="h-px w-10 bg-[#d5a25d]" />
-                  {slide.eyebrow}
-                  <span className="tracking-[0.2em] text-white/45">{String(index + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}</span>
+                  {String(index + 1).padStart(2, "0")} — {slide.eyebrow}
                 </p>
-                <h2 className="slide-rise mt-4 max-w-[16ch] font-serif text-[clamp(2.4rem,10vw,4.4rem)] leading-[1.02] text-[#fffdfa]" style={{ animationDelay: "180ms" }}>{slide.title}</h2>
-                <p className="slide-rise mt-3 max-w-sm text-sm leading-6 text-white/72" style={{ animationDelay: "300ms" }}>{slide.copy}</p>
-                <div className="slide-rise mt-7" style={{ animationDelay: "420ms" }}>
+                <span className="mt-4 block overflow-hidden">
+                  <h2 className="slide-rise max-w-[15ch] font-serif text-[clamp(2.5rem,10.5vw,4.6rem)] leading-[1.0] text-[#fffdfa]" style={{ animationDelay: "220ms" }}>{slide.title}</h2>
+                </span>
+                <p className="slide-rise mt-3 max-w-sm text-sm leading-6 text-white/72" style={{ animationDelay: "360ms" }}>{slide.copy}</p>
+                <div className="slide-rise mt-7 flex flex-wrap items-center gap-5" style={{ animationDelay: "500ms" }}>
                   <Link
                     className="group inline-flex min-h-12 items-center gap-3 rounded-full bg-[#d5a25d] px-7 text-[11px] font-semibold uppercase tracking-[0.18em] text-black transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d5a25d]"
                     href={slide.href}
@@ -185,14 +241,34 @@ export function Hero() {
                   >
                     {slide.cta}<ArrowRight aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
                   </Link>
+                  <span className="hidden text-[10px] font-medium uppercase tracking-[0.28em] text-white/45 sm:block">{slide.spec}</span>
                 </div>
               </div>
             )}
+
+            {/* HUD: drag hint */}
+            <span aria-hidden="true" className="absolute bottom-12 right-6 z-[4] hidden text-[10px] font-medium uppercase tracking-[0.3em] text-white/40 lg:block">
+              Drag to explore
+            </span>
           </article>
         );
       })}
 
-      {/* Story-style progress segments */}
+      {/* Vertical dot rail */}
+      <div className="absolute right-3 top-1/2 z-20 flex -translate-y-1/2 flex-col items-center gap-2.5 lg:right-6">
+        {Array.from({ length: totalSlides }).map((_, index) => (
+          <button
+            aria-current={active === index}
+            aria-label={index === 0 ? "Show main home hero" : `Show slide ${index}: ${slides[index - 1].eyebrow}`}
+            className={`rounded-full transition-all duration-500 ${active === index ? "h-7 w-[3px] bg-[#d5a25d]" : "size-[5px] bg-white/35 hover:bg-white/65"}`}
+            key={index}
+            onClick={() => goTo(index)}
+            type="button"
+          />
+        ))}
+      </div>
+
+      {/* Gold-thread progress segments */}
       <div className="absolute inset-x-5 bottom-2 z-20 flex gap-1.5 sm:inset-x-8 lg:inset-x-16">
         {Array.from({ length: totalSlides }).map((_, index) => (
           <button
