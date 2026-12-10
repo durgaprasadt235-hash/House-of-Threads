@@ -2,260 +2,402 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, Shirt, Sparkles } from "lucide-react";
-import { useEffect, useState } from "react";
+import { ArrowLeft, ArrowRight, Plus } from "lucide-react";
+import { useEffect, useRef, useState, type PointerEvent, type RefObject } from "react";
 
-const GOLD = "#c79a52";
+const INK = "#1b1712";
+const GOLD = "#b67f3a";
 
-const looks = [
-  {
-    id: "cobalt",
-    name: "Cobalt artwork",
-    category: "Round Necks",
-    note: "Graphic energy, cut clean. The piece that starts the conversation.",
-    image: "/images/elphino/collections/product-tee-cobalt-v3.png",
-    alt: "Man wearing a cobalt Elphino artwork tee",
-    glow: "rgba(37,84,196,0.5)",
-  },
-  {
-    id: "teal",
-    name: "Teal statement",
-    category: "Shirts",
-    note: "A shirt with a point of view — collar sharp, colour unapologetic.",
-    image: "/images/elphino/collections/product-shirt-teal-v3.png",
-    alt: "Man wearing a teal Elphino statement shirt",
-    glow: "rgba(13,120,110,0.5)",
-  },
-  {
-    id: "sage",
-    name: "Sage studio",
-    category: "Polos",
-    note: "Quiet luxury. The polo, edited down to exactly what matters.",
-    image: "/images/elphino/collections/product-polo-sage-v3.png",
-    alt: "Man wearing a sage Elphino polo",
-    glow: "rgba(120,140,100,0.45)",
-  },
-  {
-    id: "rust",
-    name: "Oxblood form",
-    category: "Hoodies",
-    note: "Weight, warmth, presence. Streetwear with a tailored spine.",
-    image: "/images/elphino/collections/product-hoodie-rust-v3.png",
-    alt: "Man wearing a rust Elphino hoodie",
-    glow: "rgba(160,70,40,0.5)",
-  },
+const pieces = [
+  { id: "hoodie-rust", name: "Hoodie", colorway: "in Rust", category: "Hoodies", note: "Heavyweight warmth with a tailored spine.", image: "/images/elphino/collections/product-hoodie-rust-v3.png", alt: "Man in a rust Elphino hoodie" },
+  { id: "tee-cream", name: "Artwork Tee", colorway: "in Pearl", category: "Round Necks", note: "Gallery print on a clean cream canvas.", image: "/images/elphino/collections/product-tee-cream-v3.png", alt: "Man in a cream Elphino artwork tee" },
+  { id: "polo-sage", name: "Polo", colorway: "in Sage", category: "Polos", note: "Quiet luxury, edited to what matters.", image: "/images/elphino/collections/product-polo-sage-v3.png", alt: "Man in a sage Elphino polo" },
+  { id: "tee-cobalt", name: "Artwork Tee", colorway: "in Cobalt", category: "Round Necks", note: "Graphic energy, cut clean.", image: "/images/elphino/collections/product-tee-cobalt-v3.png", alt: "Man in a cobalt Elphino artwork tee" },
+  { id: "shirt-teal", name: "Statement Shirt", colorway: "in Teal", category: "Shirts", note: "Collar sharp, colour unapologetic.", image: "/images/elphino/collections/product-shirt-teal-v3.png", alt: "Man in a teal Elphino statement shirt" },
+  { id: "shirt-yellow", name: "Statement Shirt", colorway: "in Solar", category: "Shirts", note: "Sunlight, tailored. Impossible to ignore.", image: "/images/elphino/collections/product-shirt-yellow-v3.png", alt: "Man in a yellow Elphino statement shirt" },
+  { id: "botanica", name: "Designer Piece", colorway: "in Botanica", category: "Designer", note: "Limited run. No repeats.", image: "/assets/elphino/designer-landing/botanica.webp", alt: "Elphino Botanica designer piece" },
+  { id: "cosmic", name: "Designer Piece", colorway: "in Cosmic", category: "Designer", note: "A journey you can wear.", image: "/assets/elphino/designer-landing/cosmic-journey.webp", alt: "Elphino Cosmic Journey designer piece" },
 ];
 
-const categories = [
-  { name: "Polos", image: "/images/elphino/collections/product-polo-sage-v3.png", alt: "Elphino polo" },
-  { name: "Round Necks", image: "/images/elphino/collections/product-tee-cobalt-v3.png", alt: "Elphino round neck tee" },
-  { name: "Shirts", image: "/images/elphino/collections/product-shirt-teal-v3.png", alt: "Elphino shirt" },
-  { name: "Hoodies", image: "/images/elphino/collections/product-hoodie-rust-v3.png", alt: "Elphino hoodie" },
-];
+function clamp(value: number, min = 0, max = 1) {
+  return Math.min(max, Math.max(min, value));
+}
+
+function useScrollProgress(ref: RefObject<HTMLDivElement | null>) {
+  const [progress, setProgress] = useState(0);
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      const el = ref.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const total = rect.height - window.innerHeight;
+      setProgress(total > 0 ? clamp(-rect.top / total) : 0);
+    };
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [ref]);
+  return progress;
+}
+
+function Hanger() {
+  return (
+    <span aria-hidden="true" className="relative mx-auto block h-9 w-16">
+      <span className="absolute left-1/2 top-0 h-4 w-4 -translate-x-1/2 rounded-full border-2 border-[#4a4034] border-b-transparent" />
+      <span className="absolute left-1/2 top-3.5 h-3 w-[2px] -translate-x-1/2 bg-[#4a4034]" />
+      <span className="absolute bottom-0 left-0 h-[2px] w-full origin-center rotate-[7deg] rounded bg-[#6b5d49]" />
+      <span className="absolute bottom-0 left-0 h-[2px] w-full origin-center -rotate-[7deg] rounded bg-[#6b5d49]" />
+    </span>
+  );
+}
 
 export function ElphinoScrollExperience() {
-  const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const look = looks[active];
+  const stageRef = useRef<HTMLDivElement>(null);
+  const lettersRef = useRef<HTMLDivElement>(null);
+  const progress = useScrollProgress(stageRef);
+  const lettersProgress = useScrollProgress(lettersRef);
+  const [dragOffset, setDragOffset] = useState(0);
+  const [detail, setDetail] = useState<number | null>(null);
+  const [side, setSide] = useState<"front" | "back">("front");
+  const [size, setSize] = useState("M");
+  const [email, setEmail] = useState("");
+  const [signedUp, setSignedUp] = useState(false);
+  const dragStart = useRef<{ x: number; offset: number } | null>(null);
 
-  useEffect(() => {
-    if (paused) return;
-    const timer = setInterval(() => setActive((value) => (value + 1) % looks.length), 4200);
-    return () => clearInterval(timer);
-  }, [paused]);
+  const float = clamp(progress * (pieces.length - 1) + dragOffset, 0, pieces.length - 1);
+  const active = Math.min(pieces.length - 1, Math.round(float));
+  const piece = pieces[active];
+
+  const goTo = (index: number) => {
+    const el = stageRef.current;
+    if (!el) return;
+    const total = el.offsetHeight - window.innerHeight;
+    const top = el.offsetTop + (clamp(index / (pieces.length - 1)) * total);
+    setDragOffset(0);
+    window.scrollTo({ top, behavior: "smooth" });
+  };
+
+  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    dragStart.current = { x: event.clientX, offset: dragOffset };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (!dragStart.current) return;
+    setDragOffset(clamp(dragStart.current.offset - (event.clientX - dragStart.current.x) / 220, -float + dragOffset, pieces.length - 1 - float + dragOffset));
+  };
+  const onPointerUp = () => {
+    dragStart.current = null;
+    setDragOffset((value) => Math.round(value + progress * (pieces.length - 1)) - progress * (pieces.length - 1));
+  };
 
   return (
-    <div className="overflow-x-clip bg-[#070708] text-[#f5efe3]">
-      {/* Hero — giant ELPHINO behind the model, house gold on black */}
-      <section className="relative flex min-h-[100svh] flex-col overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 transition-all duration-1000"
-          style={{ background: `radial-gradient(60% 50% at 50% 38%, ${look.glow}, transparent 70%)` }}
-        />
-        <p
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-[16%] -translate-x-1/2 select-none whitespace-nowrap text-[24vw] font-black uppercase leading-none tracking-tight text-transparent lg:text-[19rem]"
-          style={{ WebkitTextStroke: "1.5px rgba(199,154,82,0.4)" }}
-        >
-          Elphino
-        </p>
+    <div className="overflow-x-clip bg-[#ede5d8] text-[#1b1712]">
+      {/* Nav — letterspaced serif wordmark, uppercase links, Bag */}
+      <header className="sticky top-0 z-50 flex items-center justify-between bg-[#ede5d8]/90 px-6 py-5 backdrop-blur-md sm:px-10 lg:px-14">
+        <Link className="font-serif text-lg tracking-[0.55em]" href="/">
+          ELPHINO
+        </Link>
+        <nav aria-label="Elphino" className="flex items-center gap-6 text-[11px] font-medium uppercase tracking-[0.22em] text-black/60 sm:gap-9">
+          <a className="hidden hover:text-black sm:block" href="#rail">The Rail</a>
+          <a className="hidden hover:text-black sm:block" href="#shop">Collections</a>
+          <Link className="hidden hover:text-black sm:block" href="/try-on">Fitting Room</Link>
+          <a className="text-black" href="#shop">Bag</a>
+        </nav>
+      </header>
 
-        <div className="relative z-10 flex items-center justify-between px-6 pt-24 text-[10px] font-semibold uppercase tracking-[0.32em] text-white/45 sm:px-10 lg:px-16">
-          <span>Elphino · Menswear</span>
-          <span className="hidden sm:block">Creative. Expressive. Unapologetic.</span>
-          <span>Est. House of Threads</span>
-        </div>
+      {/* The rail — diagonal 3D clothing rack, scroll + drag */}
+      <div className="relative h-[340vh]" id="rail" ref={stageRef}>
+        <section aria-label="The Elphino rail" className="sticky top-0 h-[100svh] overflow-hidden">
+          <div aria-hidden="true" className="absolute inset-0" style={{ background: "radial-gradient(90% 80% at 50% 30%, #f5f0e6, #e9e1d3 75%)" }} />
 
-        <div className="relative z-10 mx-auto mt-6 w-[min(78vw,380px)] lg:w-[420px]">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[2rem] border border-[#c79a52]/35 shadow-[0_60px_120px_rgba(0,0,0,0.65)]">
-            {looks.map((item, index) => (
-              <div
-                aria-hidden={index !== active}
-                className="absolute inset-0 transition-all duration-1000"
-                key={item.id}
-                style={{
-                  opacity: index === active ? 1 : 0,
-                  transform: index === active ? "scale(1)" : "scale(1.06)",
-                }}
-              >
-                <Image alt={item.alt} className="object-cover object-top" fill priority={index === 0} quality={95} sizes="(min-width: 1024px) 420px, 78vw" src={item.image} />
-              </div>
-            ))}
-            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-6 pb-5 pt-16">
-              <span className="block text-[10px] font-semibold uppercase tracking-[0.3em]" style={{ color: GOLD }}>
-                {look.category} · {String(active + 1).padStart(2, "0")} / {String(looks.length).padStart(2, "0")}
-              </span>
-              <span className="mt-1 block font-serif text-3xl italic">{look.name}</span>
-            </span>
+          {/* Diagonal rod */}
+          <div aria-hidden="true" className="absolute left-[-6%] top-[30%] h-[3px] w-[112%] origin-left rotate-[7deg] rounded-full bg-gradient-to-r from-[#3d352a] via-[#6b5d49] to-[#3d352a] shadow-[0_10px_24px_rgba(60,45,25,0.35)]" />
+
+          {/* Garments travelling the rail */}
+          <div
+            className="absolute inset-0 cursor-grab touch-pan-y active:cursor-grabbing"
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={onPointerUp}
+            role="presentation"
+          >
+            {pieces.map((item, index) => {
+              const distance = index - float;
+              const scale = distance < 0 ? Math.max(0.35, 1 + distance * 0.55) : Math.max(0.42, 1 - distance * 0.13);
+              const x = distance < 0 ? distance * 46 : distance * 13.5;
+              const y = distance < 0 ? -distance * 4 : distance * 2.2;
+              return (
+                <button
+                  aria-label={`${item.name} ${item.colorway}`}
+                  className="absolute left-[6%] top-[24%] w-[52vw] max-w-[330px] text-left transition-[opacity] duration-300 sm:left-[9%] sm:w-[300px] lg:left-[11%]"
+                  key={item.id}
+                  onClick={() => (index === active ? setDetail(index) : goTo(index))}
+                  style={{
+                    transform: `translate(${x}vw, ${y}vh) scale(${scale}) rotateY(${distance > 0 ? -16 : 0}deg) rotate(${clamp(distance, -1, 1) * 1.6}deg)`,
+                    transformStyle: "preserve-3d",
+                    opacity: distance < -0.9 ? 0 : 1 - clamp(distance - 3.2) * 0.55,
+                    zIndex: 30 - Math.round(Math.abs(distance) * 4),
+                    filter: `drop-shadow(0 34px 30px rgba(60,45,25,${index === active ? 0.35 : 0.2}))`,
+                    pointerEvents: distance < -0.9 ? "none" : "auto",
+                  }}
+                  type="button"
+                >
+                  <Hanger />
+                  <span className="relative block aspect-[3/4] overflow-hidden rounded-[4px]">
+                    <Image alt={item.alt} className="object-cover object-top" fill priority={index === 0} quality={95} sizes="(min-width: 640px) 300px, 52vw" src={item.image} />
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
-          <div className="mt-5 flex items-center justify-center gap-2.5" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-            {looks.map((item, index) => (
-              <button
-                aria-label={`Show ${item.name}`}
-                className="relative h-14 w-11 overflow-hidden rounded-lg border-2 transition-all duration-500"
-                key={item.id}
-                onClick={() => setActive(index)}
-                style={{ borderColor: index === active ? GOLD : "transparent", opacity: index === active ? 1 : 0.45 }}
-                type="button"
-              >
-                <Image alt="" className="object-cover object-top" fill quality={80} sizes="44px" src={item.image} />
+          {/* Drag handle */}
+          <span aria-hidden="true" className="pointer-events-none absolute left-[46%] top-[58%] z-40 grid size-11 place-items-center rounded-full bg-white shadow-[0_14px_30px_rgba(60,45,25,0.3)] sm:left-[42%]">
+            <span className="flex gap-1">
+              <span className="size-1 rounded-full bg-black/50" />
+              <span className="size-1 rounded-full bg-black/50" />
+              <span className="size-1 rounded-full bg-black/50" />
+            </span>
+          </span>
+
+          {/* Active piece info — right on desktop, bottom-left on mobile */}
+          <div className="absolute bottom-28 left-6 z-40 max-w-[78vw] sm:bottom-auto sm:left-auto sm:right-10 sm:top-1/2 sm:w-[300px] sm:-translate-y-1/2 lg:right-16" key={piece.id}>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.32em]" style={{ color: GOLD }}>
+              {piece.category} · The Rail
+            </p>
+            <h1 className="mt-2 font-serif text-4xl leading-[1.04] sm:text-5xl" id="collections-heading">
+              {piece.name} <span className="italic">{piece.colorway}</span>
+            </h1>
+            <p className="mt-3 max-w-[260px] text-sm leading-6 text-black/55">{piece.note}</p>
+            <button
+              className="mt-5 inline-flex items-center gap-2 border-b border-black/70 pb-1 text-[11px] font-semibold uppercase tracking-[0.24em] transition-colors hover:text-[#b67f3a]"
+              onClick={() => setDetail(active)}
+              type="button"
+            >
+              Take one off <ArrowRight aria-hidden="true" className="size-3.5" />
+            </button>
+          </div>
+
+          {/* Bottom HUD */}
+          <div className="absolute inset-x-6 bottom-7 z-40 flex items-center gap-5 sm:inset-x-10 lg:inset-x-14">
+            <div className="flex gap-2.5">
+              <button aria-label="Previous piece" className="grid size-11 place-items-center rounded-full border border-black/25 transition-colors hover:bg-[#1b1712] hover:text-white" onClick={() => goTo(Math.max(0, active - 1))} type="button">
+                <ArrowLeft aria-hidden="true" className="size-4" />
               </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="relative z-10 mx-auto max-w-3xl px-6 pb-16 pt-10 text-center">
-          <h1 className="font-serif text-[clamp(2.6rem,10vw,5rem)] leading-[1.02]" id="collections-heading">
-            Art you can <span className="italic" style={{ color: GOLD }}>wear.</span>
-          </h1>
-          <p className="mx-auto mt-4 max-w-xl text-[15px] leading-7 text-white/60">{look.note}</p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <a
-              className="inline-flex min-h-12 items-center gap-2 rounded-full px-7 text-[12px] font-bold uppercase tracking-[0.18em] text-black transition-transform duration-300 hover:-translate-y-0.5"
-              href="#shop"
-              style={{ background: GOLD }}
-            >
-              Shop the collection <ArrowDown aria-hidden="true" className="size-4" />
-            </a>
-            <Link
-              className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/25 px-7 text-[12px] font-bold uppercase tracking-[0.18em] text-white transition-colors hover:border-[#c79a52]"
-              href="/try-on"
-            >
-              <Shirt aria-hidden="true" className="size-4" /> Try it on
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Gold marquee */}
-      <div aria-hidden="true" className="overflow-hidden border-y border-[#c79a52]/30 bg-[#0d0c0a] py-3.5">
-        <div className="flex w-max animate-[elphino-marquee_26s_linear_infinite] gap-10 whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.34em]" style={{ color: GOLD }}>
-          {Array.from({ length: 4 }).map((_, copy) => (
-            <span className="flex gap-10" key={copy}>
-              {["Polos", "Round Necks", "Shirts", "Hoodies", "Designer Collections", "State Themes", "Art You Can Wear"].map((word) => (
-                <span className="flex items-center gap-10" key={word}>
-                  {word} <span className="size-1.5 rotate-45 bg-[#c79a52]" />
-                </span>
-              ))}
+              <button aria-label="Next piece" className="grid size-11 place-items-center rounded-full border border-black/25 transition-colors hover:bg-[#1b1712] hover:text-white" onClick={() => goTo(Math.min(pieces.length - 1, active + 1))} type="button">
+                <ArrowRight aria-hidden="true" className="size-4" />
+              </button>
+            </div>
+            <p className="text-sm tabular-nums text-black/60">
+              {String(active + 1).padStart(2, "0")} / {String(pieces.length).padStart(2, "0")}
+            </p>
+            <span aria-hidden="true" className="relative h-px flex-1 bg-black/15">
+              <span className="absolute left-0 top-0 h-px bg-[#1b1712] transition-[width] duration-200" style={{ width: `${(float / (pieces.length - 1)) * 100}%` }} />
             </span>
-          ))}
-        </div>
-        <style>{`@keyframes elphino-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }`}</style>
+            <p className="hidden text-[10px] font-medium uppercase tracking-[0.28em] text-black/45 sm:block">Scroll or drag the rail</p>
+          </div>
+        </section>
       </div>
 
-      {/* Choose your canvas */}
-      <section className="px-6 py-16 sm:px-10 lg:px-16">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.34em]" style={{ color: GOLD }}>
-          The wardrobe
-        </p>
-        <h2 className="mt-3 font-serif text-4xl leading-none sm:text-5xl">
-          Choose your <span className="italic">canvas.</span>
-        </h2>
-        <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {categories.map((category, index) => (
-            <a
-              className="group relative overflow-hidden rounded-[1.5rem] border border-white/10"
-              href="#shop"
-              key={category.name}
-              style={{ transform: index % 2 === 1 ? "translateY(18px)" : undefined }}
-            >
-              <span className="relative block aspect-[3/4]">
-                <Image alt={category.alt} className="object-cover object-top transition-transform duration-700 group-hover:scale-105" fill quality={95} sizes="(min-width: 1024px) 25vw, 50vw" src={category.image} />
+      {/* Editorial */}
+      <section className="relative overflow-hidden">
+        <span className="relative block aspect-[4/5] max-h-[92svh] w-full sm:aspect-[16/10]">
+          <Image alt="Man wearing Elphino menswear" className="object-cover object-[42%_15%]" fill quality={95} sizes="100vw" src="/images/home/elphino-hero.png" />
+        </span>
+        <span className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+        <span className="absolute bottom-10 left-6 sm:left-10 lg:left-14">
+          <span className="text-[10px] font-semibold uppercase tracking-[0.34em] text-white/70">Elphino · Menswear</span>
+          <span className="mt-2 block font-serif text-5xl leading-[1.02] text-white sm:text-7xl">
+            One man,
+            <span className="block italic">eight pieces.</span>
+          </span>
+        </span>
+      </section>
+
+      {/* Cut once + the letters */}
+      <div className="relative h-[220vh]" ref={lettersRef}>
+        <section className="sticky top-0 flex h-[100svh] flex-col justify-between overflow-hidden pt-24">
+          <div className="px-6 sm:px-10 lg:px-14">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.34em]" style={{ color: GOLD }}>
+              The Elphino standard
+            </p>
+            <h2 className="mt-3 font-serif text-6xl leading-none sm:text-8xl">Cut once.</h2>
+            <p className="mt-4 max-w-md text-[15px] leading-7 text-black/55">
+              Every piece is cut once, in a limited run, and never repeated. When the rail changes, the last cut is gone.
+            </p>
+          </div>
+          <div aria-hidden="true" className="flex select-none justify-center overflow-hidden">
+            {"ELPHINO".split("").map((letter, index) => (
+              <span
+                className="font-serif text-[19vw] font-bold leading-[0.82] text-transparent lg:text-[17rem]"
+                key={`${letter}-${index}`}
+                style={{
+                  backgroundImage: "url(/images/elphino/collections/product-hoodie-rust-v3.png)",
+                  backgroundSize: "cover",
+                  backgroundPosition: `${index * 16}% 20%`,
+                  WebkitBackgroundClip: "text",
+                  backgroundClip: "text",
+                  transform: `translateY(${(1 - clamp(lettersProgress * 1.6 - index * 0.09)) * 72}%)`,
+                }}
+              >
+                {letter}
               </span>
-              <span className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-black/80 via-black/25 to-transparent px-5 pb-5 pt-16">
-                <span>
-                  <span className="block text-[10px] font-semibold uppercase tracking-[0.28em] text-white/55">{String(index + 1).padStart(2, "0")}</span>
-                  <span className="mt-1 block font-serif text-2xl">{category.name}</span>
-                </span>
-                <span className="grid size-10 place-items-center rounded-full border border-[#c79a52]/60 text-[#c79a52] transition-all group-hover:bg-[#c79a52] group-hover:text-black">
-                  <ArrowRight aria-hidden="true" className="size-4" />
+            ))}
+          </div>
+        </section>
+      </div>
+
+      {/* Mini rail + newsletter */}
+      <section className="border-t border-black/10 px-6 pb-20 pt-14 sm:px-10 lg:px-14">
+        <div aria-hidden="true" className="relative mx-auto max-w-5xl">
+          <span className="absolute left-0 right-0 top-4 h-[2px] rounded bg-[#6b5d49]" />
+          <div className="relative grid grid-cols-4 gap-3 sm:grid-cols-8">
+            {pieces.map((item) => (
+              <span key={item.id}>
+                <Hanger />
+                <span className="relative block aspect-[3/4] overflow-hidden rounded-[3px] shadow-[0_16px_28px_rgba(60,45,25,0.22)]">
+                  <Image alt="" className="object-cover object-top" fill quality={85} sizes="(min-width: 640px) 12vw, 25vw" src={item.image} />
                 </span>
               </span>
-            </a>
-          ))}
+            ))}
+          </div>
         </div>
-      </section>
 
-      {/* Designer + Themes */}
-      <section className="grid gap-4 px-6 pb-16 sm:px-10 lg:grid-cols-2 lg:px-16">
-        <article className="relative overflow-hidden rounded-[1.75rem] border border-white/10">
-          <span className="relative block aspect-[1500/575] lg:aspect-auto lg:h-full lg:min-h-[420px]">
-            <Image alt="Elphino designer collection shirts" className="object-cover" fill quality={95} sizes="(min-width: 1024px) 50vw, 100vw" src="/assets/elphino/designer-landing/hero-shirts.webp" />
-          </span>
-          <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-          <span className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.32em]" style={{ color: GOLD }}>
-              Designer collections
-            </span>
-            <span className="mt-2 block font-serif text-3xl leading-tight sm:text-4xl">
-              Limited runs. <span className="italic">No repeats.</span>
-            </span>
-            <a className="mt-4 inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.2em] text-white" href="#shop">
-              Explore designer <ArrowRight aria-hidden="true" className="size-4" />
-            </a>
-          </span>
-        </article>
-
-        <article className="relative overflow-hidden rounded-[1.75rem] border border-white/10">
-          <span className="relative block aspect-[4/5] max-h-[560px] w-full lg:h-full lg:max-h-none lg:min-h-[420px]">
-            <Image alt="Elphino New York state theme tee" className="object-cover object-top" fill quality={95} sizes="(min-width: 1024px) 50vw, 100vw" src="/assets/elphino/states/new-york/01-concrete-jungle-v3.webp" />
-          </span>
-          <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-          <span className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.32em]" style={{ color: GOLD }}>
-              State themes
-            </span>
-            <span className="mt-2 block font-serif text-3xl leading-tight sm:text-4xl">
-              Every state. <span className="italic">A story.</span>
-            </span>
-            <a className="mt-4 inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.2em] text-white" href="#shop">
-              Explore themes <ArrowRight aria-hidden="true" className="size-4" />
-            </a>
-          </span>
-        </article>
-      </section>
-
-      {/* Try-on invitation */}
-      <section className="px-6 pb-20 sm:px-10 lg:px-16">
-        <div className="relative overflow-hidden rounded-[2rem] border border-[#c79a52]/35 bg-[#100e0a] px-6 py-12 text-center sm:px-12">
-          <Sparkles aria-hidden="true" className="mx-auto size-7" style={{ color: GOLD }} />
-          <h2 className="mt-4 font-serif text-4xl leading-tight sm:text-5xl">
-            See it on <span className="italic" style={{ color: GOLD }}>you</span> first.
+        <div className="mx-auto mt-16 max-w-xl text-center">
+          <h2 className="font-serif text-4xl leading-tight sm:text-5xl">
+            Hear when the <span className="italic">rail changes.</span>
           </h2>
-          <p className="mx-auto mt-3 max-w-lg text-[15px] leading-7 text-white/60">
-            Step into the AI fitting room — pick a piece, dress the model, or upload your own photo.
-          </p>
-          <Link
-            className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full px-8 text-[12px] font-bold uppercase tracking-[0.18em] text-black transition-transform duration-300 hover:-translate-y-0.5"
-            href="/try-on"
-            style={{ background: GOLD }}
-          >
-            Open the fitting room <ArrowRight aria-hidden="true" className="size-4" />
-          </Link>
+          <p className="mt-3 text-sm leading-6 text-black/55">New cuts, limited runs, first access — no noise.</p>
+          {signedUp ? (
+            <p className="mt-7 text-sm font-medium" style={{ color: GOLD }}>
+              You are on the list. Watch the rail.
+            </p>
+          ) : (
+            <form
+              className="mt-7 flex overflow-hidden rounded-full border border-black/20 bg-[#f5f0e6] p-1.5"
+              onSubmit={(event) => {
+                event.preventDefault();
+                if (email.trim()) setSignedUp(true);
+              }}
+            >
+              <input
+                aria-label="Email address"
+                className="min-w-0 flex-1 bg-transparent px-4 text-sm outline-none placeholder:text-black/35"
+                onChange={(event) => setEmail(event.target.value)}
+                placeholder="Your email"
+                type="email"
+                value={email}
+              />
+              <button className="shrink-0 rounded-full bg-[#1b1712] px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-white" type="submit">
+                Sign up
+              </button>
+            </form>
+          )}
         </div>
       </section>
+
+      {/* Take one off — product detail overlay */}
+      {detail !== null ? (
+        <div aria-label={`${pieces[detail].name} ${pieces[detail].colorway}`} aria-modal="true" className="fixed inset-0 z-[70] overflow-y-auto bg-[#ede5d8]" role="dialog">
+          <div className="flex items-center justify-between px-6 py-5 sm:px-10 lg:px-14">
+            <span className="font-serif text-lg tracking-[0.55em]">ELPHINO</span>
+            <button className="rounded-full border border-black/25 px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] transition-colors hover:bg-[#1b1712] hover:text-white" onClick={() => setDetail(null)} type="button">
+              Back to rail •
+            </button>
+          </div>
+
+          <div className="mx-auto grid max-w-6xl gap-10 px-6 pb-28 pt-4 sm:px-10 lg:grid-cols-2 lg:px-14">
+            <div className="relative mx-auto w-full max-w-[420px]">
+              <Hanger />
+              <div className="relative aspect-[3/4] overflow-hidden rounded-[4px] shadow-[0_50px_90px_rgba(60,45,25,0.35)]" style={{ transform: side === "back" ? "scaleX(-1)" : undefined }}>
+                <Image alt={pieces[detail].alt} className="object-cover object-top" fill quality={95} sizes="(min-width: 1024px) 420px, 90vw" src={pieces[detail].image} />
+              </div>
+              <div className="absolute -bottom-16 left-1/2 flex -translate-x-1/2 rounded-full border border-black/20 bg-[#f5f0e6] p-1">
+                {(["front", "back"] as const).map((value) => (
+                  <button
+                    className={`rounded-full px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] transition-colors ${side === value ? "bg-[#1b1712] text-white" : "text-black/55"}`}
+                    key={value}
+                    onClick={() => setSide(value)}
+                    type="button"
+                  >
+                    {value}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="pt-2 lg:pt-10">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.32em]" style={{ color: GOLD }}>
+                {pieces[detail].category} · The Rail
+              </p>
+              <h2 className="mt-2 font-serif text-5xl leading-[1.04]">
+                {pieces[detail].name} <span className="italic">{pieces[detail].colorway}</span>
+              </h2>
+              <p className="mt-4 max-w-md text-[15px] leading-7 text-black/55">{pieces[detail].note} Cut once, in a limited run — when it leaves the rail, it does not return.</p>
+
+              <p className="mt-8 text-[10px] font-semibold uppercase tracking-[0.28em] text-black/45">Size</p>
+              <div className="mt-3 flex gap-2">
+                {["XS", "S", "M", "L", "XL"].map((value) => (
+                  <button
+                    className={`grid size-12 place-items-center border text-sm font-medium transition-colors ${size === value ? "border-[#1b1712] bg-[#1b1712] text-white" : "border-black/25 hover:border-black"}`}
+                    key={value}
+                    onClick={() => setSize(value)}
+                    type="button"
+                  >
+                    {value}
+                  </button>
+                ))}
+              </div>
+
+              <a
+                className="mt-8 flex min-h-14 items-center justify-between rounded-full bg-[#1b1712] px-7 text-[12px] font-semibold uppercase tracking-[0.22em] text-white transition-transform duration-300 hover:-translate-y-0.5"
+                href="#shop"
+                onClick={() => setDetail(null)}
+              >
+                Add to Bag <span>Shop the piece</span>
+              </a>
+              <Link className="mt-4 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-black/60 hover:text-black" href="/try-on">
+                Try it on first <ArrowRight aria-hidden="true" className="size-3.5" />
+              </Link>
+
+              <div className="mt-10 divide-y divide-black/12 border-y border-black/12">
+                {["Details & fit", "Fabric & care"].map((row) => (
+                  <details className="group py-4" key={row}>
+                    <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-medium">
+                      {row}
+                      <Plus aria-hidden="true" className="size-4 transition-transform group-open:rotate-45" />
+                    </summary>
+                    <p className="pt-3 text-sm leading-6 text-black/55">
+                      {row === "Details & fit"
+                        ? "Tailored through the body with room to move. True to size — take your usual size."
+                        : "Premium breathable fabric. Cold gentle wash, dry in shade to protect the artwork."}
+                    </p>
+                  </details>
+                ))}
+              </div>
+
+              <div className="mt-8 flex gap-2.5">
+                <button aria-label="Previous piece" className="grid size-11 place-items-center rounded-full border border-black/25 transition-colors hover:bg-[#1b1712] hover:text-white" onClick={() => setDetail((detail + pieces.length - 1) % pieces.length)} type="button">
+                  <ArrowLeft aria-hidden="true" className="size-4" />
+                </button>
+                <button aria-label="Next piece" className="grid size-11 place-items-center rounded-full border border-black/25 transition-colors hover:bg-[#1b1712] hover:text-white" onClick={() => setDetail((detail + 1) % pieces.length)} type="button">
+                  <ArrowRight aria-hidden="true" className="size-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }
