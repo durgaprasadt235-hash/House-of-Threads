@@ -182,7 +182,7 @@ export function Hero() {
             {visible && (
               <span
                 aria-hidden="true"
-                className="slide-ghost-word slide-word-in pointer-events-none absolute inset-x-0 top-10 z-[1] select-none whitespace-nowrap text-center font-serif text-[21vw] font-semibold leading-none lg:top-14 lg:text-[12.5rem]"
+                className="slide-ghost-word slide-word-in pointer-events-none absolute inset-x-0 top-10 z-[3] mix-blend-screen opacity-70 select-none whitespace-nowrap text-center font-serif text-[21vw] font-semibold leading-none lg:top-14 lg:text-[12.5rem]"
                 key={`word-${active}`}
               >
                 {slide.word}

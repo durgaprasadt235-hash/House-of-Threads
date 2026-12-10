@@ -37,9 +37,9 @@ export function WalkerOpeningSlide() {
   }, []);
 
   return (
-    <section aria-label="The Walker Company" className="relative h-[100svh] min-h-[560px] overflow-hidden bg-[#0a1226]">
-      <video ref={videoRef} className="absolute inset-0 h-full w-full object-cover" autoPlay muted loop playsInline preload="auto" />
-      <div aria-hidden className="absolute bottom-[5%] left-[6%] font-serif text-[clamp(13px,2vw,20px)] tracking-[0.38em] text-[#ede5d8]">THE WALKER COMPANY</div>
+    <section aria-label="The Walker Company" className="relative h-[100svh] min-h-[560px] lg:h-[100svh] overflow-hidden bg-[#0a1226]">
+      <video ref={videoRef} className="absolute inset-0 h-full w-full object-cover lg:object-contain" autoPlay muted loop playsInline preload="auto" />
+      <div aria-hidden className="absolute bottom-[5%] left-[6%] font-serif text-[clamp(13px,2vw,20px)] tracking-[0.38em] text-[#ede5d8] rounded-full bg-black/45 px-4 py-2 backdrop-blur">THE WALKER COMPANY</div>
     </section>
   );
 }

@@ -41,9 +41,9 @@ export function ElphinoOpeningSlide() {
   }, []);
 
   return (
-    <section aria-label="Elphino" className="relative h-[100svh] min-h-[560px] overflow-hidden bg-[#b9beb4]">
-      <video ref={videoRef} className="absolute inset-0 h-full w-full object-cover" autoPlay muted loop playsInline preload="auto" />
-      <div aria-hidden className="absolute bottom-[5%] left-[6%] font-serif text-[clamp(15px,2.2vw,22px)] tracking-[0.42em] text-[#1b1712]">ELPHINO</div>
+    <section aria-label="Elphino" className="relative h-[100svh] min-h-[560px] lg:h-[100svh] overflow-hidden bg-[#b9beb4]">
+      <video ref={videoRef} className="absolute inset-0 h-full w-full object-cover lg:object-contain" autoPlay muted loop playsInline preload="auto" />
+      <div aria-hidden className="absolute bottom-[5%] left-[6%] font-serif text-[clamp(15px,2.2vw,22px)] tracking-[0.42em] text-[#1b1712] rounded-full bg-[#ede5d8]/85 px-4 py-2 backdrop-blur">ELPHINO</div>
     </section>
   );
 }
