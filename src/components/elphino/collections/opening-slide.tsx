@@ -18,7 +18,7 @@ export function ElphinoOpeningSlide() {
     (async () => {
       try {
         const parts = await Promise.all(
-          [0, 1, 2, 3].map(async (i) => {
+          [0, 1, 2, 3, 4, 5].map(async (i) => {
             const res = await fetch(`/videos/elphino-opening-${i}.txt`);
             return res.text();
           }),
@@ -44,8 +44,7 @@ export function ElphinoOpeningSlide() {
 
   return (
     <section aria-label="Elphino" className="relative h-[100svh] min-h-[560px] lg:h-[100svh] overflow-hidden bg-[#b9beb4]">
-      <video ref={bgRef} aria-hidden className="absolute inset-0 hidden h-full w-full scale-110 object-cover blur-2xl lg:block" autoPlay muted loop playsInline preload="auto" />
-      <video ref={videoRef} className="absolute inset-0 h-full w-full object-cover lg:object-contain" autoPlay muted loop playsInline preload="auto" />
+      <video ref={videoRef} className="absolute inset-0 h-full w-full object-cover object-center" autoPlay muted loop playsInline preload="auto" />
       <div aria-hidden className="absolute bottom-[5%] left-[6%] font-serif text-[clamp(15px,2.2vw,22px)] tracking-[0.42em] text-[#1b1712] rounded-full bg-[#ede5d8]/85 px-4 py-2 backdrop-blur">ELPHINO</div>
     </section>
   );
