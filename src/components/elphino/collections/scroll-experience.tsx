@@ -66,6 +66,29 @@ export function ElphinoScrollExperience() {
   const lettersRef = useRef<HTMLDivElement>(null);
   const progress = useScrollProgress(stageRef);
   const [lettersIn, setLettersIn] = useState(false);
+  const [lettersGif, setLettersGif] = useState<string | null>(null);
+
+  useEffect(() => {
+    let objectUrl: string | null = null;
+    let cancelled = false;
+    (async () => {
+      try {
+        const parts = await Promise.all(
+          [0, 1, 2, 3].map(async (i) => (await fetch(`/videos/elphino-letters-${i}.txt`)).text()),
+        );
+        if (cancelled) return;
+        const binary = atob(parts.join(""));
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        objectUrl = URL.createObjectURL(new Blob([bytes], { type: "image/gif" }));
+        setLettersGif(objectUrl);
+      } catch {}
+    })();
+    return () => {
+      cancelled = true;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, []);
   const [dragOffset, setDragOffset] = useState(0);
   const [detail, setDetail] = useState<number | null>(null);
   const [side, setSide] = useState<"front" | "back">("front");
@@ -248,23 +271,12 @@ export function ElphinoScrollExperience() {
             </p>
           </div>
           <div aria-hidden="true" className="mt-8 flex select-none justify-center overflow-hidden">
-            {"ELPHINO".split("").map((letter, index) => (
-              <span
-                className="font-serif text-[21vw] font-bold leading-[0.82] text-transparent lg:text-[17rem]"
-                key={`${letter}-${index}`}
-                style={{
-                  backgroundImage: `url(${pieces[index % pieces.length].image})`,
-                  backgroundSize: "cover",
-                  backgroundPosition: "50% 18%",
-                  WebkitBackgroundClip: "text",
-                  backgroundClip: "text",
-                  transform: lettersIn ? "translateY(0)" : "translateY(72%)",
-                  transition: `transform 0.9s cubic-bezier(0.22,1,0.36,1) ${index * 0.09}s`,
-                }}
-              >
-                {letter}
-              </span>
-            ))}
+            {lettersGif ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img alt="" className="w-full max-w-5xl" src={lettersGif} />
+            ) : (
+              <span className="font-serif text-[21vw] font-bold leading-[0.82] text-black/10 lg:text-[17rem]">ELPHINO</span>
+            )}
           </div>
         </section>
       </div>
