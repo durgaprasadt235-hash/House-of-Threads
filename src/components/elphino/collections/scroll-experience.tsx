@@ -65,7 +65,7 @@ export function ElphinoScrollExperience() {
   const stageRef = useRef<HTMLDivElement>(null);
   const lettersRef = useRef<HTMLDivElement>(null);
   const progress = useScrollProgress(stageRef);
-  const lettersProgress = useScrollProgress(lettersRef);
+  const [lettersIn, setLettersIn] = useState(false);
   const [dragOffset, setDragOffset] = useState(0);
   const [detail, setDetail] = useState<number | null>(null);
   const [side, setSide] = useState<"front" | "back">("front");
@@ -73,6 +73,17 @@ export function ElphinoScrollExperience() {
   const [email, setEmail] = useState("");
   const [signedUp, setSignedUp] = useState(false);
   const dragStart = useRef<{ x: number; offset: number } | null>(null);
+
+  useEffect(() => {
+    const el = lettersRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => entry.isIntersecting && setLettersIn(true)),
+      { threshold: 0.25 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const float = clamp(progress * (pieces.length - 1) + dragOffset, 0, pieces.length - 1);
   const active = Math.min(pieces.length - 1, Math.round(float));
@@ -225,8 +236,8 @@ export function ElphinoScrollExperience() {
       </section>
 
       {/* Cut once + the letters */}
-      <div className="relative h-[150vh]" ref={lettersRef}>
-        <section className="sticky top-0 flex h-[100svh] flex-col justify-start overflow-hidden pt-16">
+      <div className="relative" ref={lettersRef}>
+        <section className="overflow-hidden pb-8 pt-16">
           <div className="px-6 sm:px-10 lg:px-14">
             <p className="text-[10px] font-semibold uppercase tracking-[0.34em]" style={{ color: GOLD }}>
               The Elphino standard
@@ -247,7 +258,8 @@ export function ElphinoScrollExperience() {
                   backgroundPosition: "50% 18%",
                   WebkitBackgroundClip: "text",
                   backgroundClip: "text",
-                  transform: `translateY(${(1 - clamp(lettersProgress * 1.6 - index * 0.09)) * 72}%)`,
+                  transform: lettersIn ? "translateY(0)" : "translateY(72%)",
+                  transition: `transform 0.9s cubic-bezier(0.22,1,0.36,1) ${index * 0.09}s`,
                 }}
               >
                 {letter}
@@ -258,7 +270,7 @@ export function ElphinoScrollExperience() {
       </div>
 
       {/* Mini rail + newsletter */}
-      <section className="border-t border-black/10 px-6 pb-20 pt-14 sm:px-10 lg:px-14">
+      <section className="border-t border-black/10 px-6 pb-20 pt-10 sm:px-10 lg:px-14">
         <div aria-hidden="true" className="relative mx-auto max-w-5xl">
           <span className="absolute left-0 right-0 top-4 h-[2px] rounded bg-[#6b5d49]" />
           <div className="relative grid grid-cols-4 gap-3 sm:grid-cols-8">
