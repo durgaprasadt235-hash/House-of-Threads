@@ -225,8 +225,8 @@ export function ElphinoScrollExperience() {
       </section>
 
       {/* Cut once + the letters */}
-      <div className="relative h-[220vh]" ref={lettersRef}>
-        <section className="sticky top-0 flex h-[100svh] flex-col justify-between overflow-hidden pt-24">
+      <div className="relative h-[150vh]" ref={lettersRef}>
+        <section className="sticky top-0 flex h-[100svh] flex-col justify-start overflow-hidden pt-16">
           <div className="px-6 sm:px-10 lg:px-14">
             <p className="text-[10px] font-semibold uppercase tracking-[0.34em]" style={{ color: GOLD }}>
               The Elphino standard
@@ -236,15 +236,15 @@ export function ElphinoScrollExperience() {
               Every piece is cut once, in a limited run, and never repeated. When the rail changes, the last cut is gone.
             </p>
           </div>
-          <div aria-hidden="true" className="flex select-none justify-center overflow-hidden">
+          <div aria-hidden="true" className="mt-8 flex select-none justify-center overflow-hidden">
             {"ELPHINO".split("").map((letter, index) => (
               <span
-                className="font-serif text-[19vw] font-bold leading-[0.82] text-transparent lg:text-[17rem]"
+                className="font-serif text-[21vw] font-bold leading-[0.82] text-transparent lg:text-[17rem]"
                 key={`${letter}-${index}`}
                 style={{
-                  backgroundImage: "url(/images/elphino/collections/product-hoodie-rust-v3.png)",
+                  backgroundImage: `url(${pieces[index % pieces.length].image})`,
                   backgroundSize: "cover",
-                  backgroundPosition: `${index * 16}% 20%`,
+                  backgroundPosition: "50% 18%",
                   WebkitBackgroundClip: "text",
                   backgroundClip: "text",
                   transform: `translateY(${(1 - clamp(lettersProgress * 1.6 - index * 0.09)) * 72}%)`,
