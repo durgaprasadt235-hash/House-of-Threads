@@ -9,6 +9,7 @@ import { useEffect, useRef } from "react";
  */
 export function WalkerOpeningSlide() {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const bgRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     let objectUrl: string | null = null;
@@ -23,10 +24,11 @@ export function WalkerOpeningSlide() {
         const bytes = new Uint8Array(binary.length);
         for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
         objectUrl = URL.createObjectURL(new Blob([bytes], { type: "video/mp4" }));
-        const video = videoRef.current;
-        if (video) {
-          video.src = objectUrl;
-          video.play().catch(() => {});
+        for (const video of [videoRef.current, bgRef.current]) {
+          if (video) {
+            video.src = objectUrl;
+            video.play().catch(() => {});
+          }
         }
       } catch {}
     })();
@@ -38,6 +40,7 @@ export function WalkerOpeningSlide() {
 
   return (
     <section aria-label="The Walker Company" className="relative h-[100svh] min-h-[560px] lg:h-[100svh] overflow-hidden bg-[#0a1226]">
+      <video ref={bgRef} aria-hidden className="absolute inset-0 hidden h-full w-full scale-110 object-cover blur-2xl lg:block" autoPlay muted loop playsInline preload="auto" />
       <video ref={videoRef} className="absolute inset-0 h-full w-full object-cover lg:object-contain" autoPlay muted loop playsInline preload="auto" />
       <div aria-hidden className="absolute bottom-[5%] left-[6%] font-serif text-[clamp(13px,2vw,20px)] tracking-[0.38em] text-[#ede5d8] rounded-full bg-black/45 px-4 py-2 backdrop-blur">THE WALKER COMPANY</div>
     </section>
