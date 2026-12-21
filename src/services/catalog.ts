@@ -1,5 +1,6 @@
 import "server-only";
 
+import { elphinoProducts, type ElphinoProduct } from "@/data/elphino-products";
 import { db } from "@/lib/db";
 import type { StorefrontProductDto } from "./types";
 import type { Category, Inventory, Product, ProductImage, ProductVariant } from "@prisma/client";
@@ -84,6 +85,53 @@ function mapProductToStorefrontDto(product: ProductWithRelations): StorefrontPro
   };
 }
 
+// Products defined in the fixture but not yet imported into the database are served from the
+// fixture so new collections can go live before the next catalog import. Rich media fields
+// (per-color back views, detail galleries) always come from the fixture.
+const fixtureById = new Map(elphinoProducts.map((product) => [product.id, product]));
+
+function fixtureToStorefrontDto(product: ElphinoProduct): StorefrontProductDto {
+  return {
+    id: product.id,
+    name: product.name,
+    description: product.description ?? `${product.name} by Elphino.`,
+    price: product.price,
+    category: product.category,
+    style: product.style,
+    fit: product.fit,
+    badge: product.status,
+    status: product.status,
+    createdRank: product.createdRank,
+    isNewArrival: product.status === "NEW",
+    designConcept: product.designConcept,
+    designTechnique: product.designTechnique,
+    brandPlacement: product.brandPlacement,
+    image: product.image,
+    backImage: product.backImage,
+    colorImages: product.colorImages,
+    colorBackImages: product.colorBackImages,
+    detailImages: product.detailImages,
+    collection: product.collection,
+    sizes: product.sizes,
+    colors: product.colors,
+    inStock: product.inStock,
+    variants: product.sizes.flatMap((size) => product.colors.map((color) => ({ size, color, isAvailable: product.inStock }))),
+  };
+}
+
+function withFixtureMedia(dto: StorefrontProductDto): StorefrontProductDto {
+  const fixture = fixtureById.get(dto.id);
+  if (!fixture) return dto;
+  return {
+    ...dto,
+    colorImages: dto.colorImages ?? fixture.colorImages,
+    colorBackImages: fixture.colorBackImages,
+    detailImages: fixture.detailImages,
+    collection: fixture.collection,
+    designConcept: dto.designConcept?.startsWith("Botanica Collection") ? fixture.designConcept : dto.designConcept,
+  };
+}
+
 export async function getActiveElphinoProductIds(): Promise<string[]> {
   const products = await db.product.findMany({
     where: {
@@ -94,7 +142,9 @@ export async function getActiveElphinoProductIds(): Promise<string[]> {
     orderBy: { createdAt: "asc" },
   });
 
-  return products.map((product) => product.id);
+  const ids = products.map((product) => product.id);
+  const known = new Set(ids);
+  return [...ids, ...elphinoProducts.filter((product) => product.collection && !known.has(product.id)).map((product) => product.id)];
 }
 
 export async function getElphinoProductById(id: string): Promise<StorefrontProductDto | null> {
@@ -117,9 +167,12 @@ export async function getElphinoProductById(id: string): Promise<StorefrontProdu
     },
   });
 
-  if (!product) return null;
+  if (!product) {
+    const fixture = fixtureById.get(id);
+    return fixture?.collection ? fixtureToStorefrontDto(fixture) : null;
+  }
 
-  return mapProductToStorefrontDto(product);
+  return withFixtureMedia(mapProductToStorefrontDto(product));
 }
 
 export async function getElphinoCatalogProducts(): Promise<StorefrontProductDto[]> {
@@ -142,5 +195,8 @@ export async function getElphinoCatalogProducts(): Promise<StorefrontProductDto[
     orderBy: { createdAt: "asc" },
   });
 
-  return products.map(mapProductToStorefrontDto);
+  const mapped = products.map((product) => withFixtureMedia(mapProductToStorefrontDto(product)));
+  const known = new Set(mapped.map((product) => product.id));
+  const pending = elphinoProducts.filter((product) => product.collection && !known.has(product.id)).map(fixtureToStorefrontDto);
+  return [...mapped, ...pending];
 }

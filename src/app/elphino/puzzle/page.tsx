@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 type PageProps = { searchParams: Promise<{ theme?: string; scan?: string }> };
 
 const steps = [
-  ["Buy a theme piece", "Every Zen Samurai, Cosmic Journey, GeoCraft and Botanica tee is one of 8 pieces in its theme's puzzle."],
+  ["Buy a theme piece", "Every Zen Samurai, Cosmic Journey and GeoCraft tee is one of 8 pieces in its theme's puzzle."],
   ["Scan the tag", "Each tag carries a unique QR code. Scan it and one of the 8 pieces is revealed at random, at the moment you scan."],
   ["Choose at six", "Once you hold 6 different pieces, the luck is over: pick the exact pieces you're missing."],
   ["Finish the picture", "Your 8th piece is free at 7. Complete the theme for a gift hamper, a next-theme discount and the weekly Fashion Journey."],

@@ -22,6 +22,9 @@ export type StorefrontProductDto = {
   image: string;
   backImage?: string;
   colorImages?: Record<string, string>;
+  colorBackImages?: Record<string, string>;
+  detailImages?: { src: string; label: string }[];
+  collection?: string;
   sizes: string[];
   colors: string[];
   inStock: boolean;

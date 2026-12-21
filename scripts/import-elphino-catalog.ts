@@ -65,8 +65,8 @@ if (!isDryRun && BOOTSTRAP_QTY > 0 && !isDevEnv && !forceDevFlag) {
 
 // ─── Expected fixture counts (from fixture analysis 2026-08-30) ──────────────
 
-const EXPECTED_PRODUCT_COUNT = 262;
-const EXPECTED_VARIANT_COUNT = 4311;
+const EXPECTED_PRODUCT_COUNT = 265;
+const EXPECTED_VARIANT_COUNT = 4386;
 
 // ─── SKU generation ──────────────────────────────────────────────────────────
 

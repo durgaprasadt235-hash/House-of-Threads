@@ -38,6 +38,7 @@ export const colorHex: Record<string, string> = {
   Sand: "#cbbb9f",
   "Sky Blue": "#8db9d8",
   "Forest Green": "#264f3b",
+  Ivory: "#eee6d2",
   Burgundy: "#6f2638",
   "Brown Earth": "#4a2d1d",
   "Bamboo Grove": "#42491f",

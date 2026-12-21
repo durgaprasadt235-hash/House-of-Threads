@@ -37,6 +37,13 @@ export type ElphinoProduct = {
   image: string;
   backImage?: string;
   colorImages?: Record<string, string>;
+  /** Back view per color. Falls back to backImage. */
+  colorBackImages?: Record<string, string>;
+  /** Shared detail and showcase images shown after front and back in the gallery. */
+  detailImages?: { src: string; label: string }[];
+  /** Designer collection this product belongs to, e.g. "botanica". */
+  collection?: string;
+  description?: string;
   poloDesign?: PoloDesignId;
   designConcept?: string;
   designTechnique?: "Screen Print" | "Thread Work" | "Tonal Print" | "Embroidery" | "Woven Patch";
@@ -115,17 +122,69 @@ const baseElphinoProducts: ElphinoProduct[] = [
   { id: "dev-trouser-01", name: "Elphino Artisan Stitch Trouser", category: "Trousers", style: "Straight", price: 24, colors: ["Olive"], sizes: ["W28/L30", "W30/L30", "W32/L32", "W34/L32", "W36/L34"], fit: "Regular", image: productImages.oliveTrousers, inStock: true, createdRank: 1 },
 ];
 
+// Former Botanica tees, now part of the regular Round Necks collection.
 const botanicaProducts: ElphinoProduct[] = [
-  { id: "botanica-brown-earth", name: "Elphino Ancient Fern Tee", category: "Round Necks", style: "Graphic", price: 24, colors: ["Brown Earth"], sizes: ["S", "M", "L", "XL", "XXL"], fit: "Regular", image: "/assets/elphino/designer-themes/botanica/brown-earth/front.webp", backImage: "/assets/elphino/designer-themes/botanica/brown-earth/back.webp", designConcept: "Botanica Collection · Ancient Fern", designTechnique: "Embroidery", status: "NEW", inStock: true, createdRank: 85 },
-  { id: "botanica-bamboo-grove", name: "Elphino Bamboo Grove Tee", category: "Round Necks", style: "Graphic", price: 24, colors: ["Bamboo Grove"], sizes: ["S", "M", "L", "XL", "XXL"], fit: "Regular", image: "/assets/elphino/designer-themes/botanica/bamboo-grove/front.webp", backImage: "/assets/elphino/designer-themes/botanica/bamboo-grove/back.webp", designConcept: "Botanica Collection · Bambusa Vulgaris", designTechnique: "Embroidery", status: "NEW", inStock: true, createdRank: 84 },
-  { id: "botanica-ivory-palm", name: "Elphino Ivory Palm Tee", category: "Round Necks", style: "Graphic", price: 24, colors: ["Ivory Palm"], sizes: ["S", "M", "L", "XL", "XXL"], fit: "Regular", image: "/assets/elphino/designer-themes/botanica/ivory-palm/front.webp", backImage: "/assets/elphino/designer-themes/botanica/ivory-palm/back.webp", designConcept: "Botanica Collection · Corypha Umbraculifera", designTechnique: "Embroidery", status: "NEW", inStock: true, createdRank: 83 },
-  { id: "botanica-slate-agave", name: "Elphino Slate Agave Tee", category: "Round Necks", style: "Graphic", price: 24, colors: ["Slate Agave"], sizes: ["S", "M", "L", "XL", "XXL"], fit: "Regular", image: "/assets/elphino/designer-themes/botanica/slate-agave/front.webp", backImage: "/assets/elphino/designer-themes/botanica/slate-agave/back.webp", designConcept: "Botanica Collection · Agave Americana", designTechnique: "Embroidery", inStock: true, createdRank: 82 },
-  { id: "botanica-plum-thorne", name: "Elphino Plum Thorne Tee", category: "Round Necks", style: "Graphic", price: 24, colors: ["Plum Thorne"], sizes: ["S", "M", "L", "XL", "XXL"], fit: "Regular", image: "/assets/elphino/designer-themes/botanica/plum-thorne/front.webp", backImage: "/assets/elphino/designer-themes/botanica/plum-thorne/back.webp", designConcept: "Botanica Collection · Euphorbia Tirucalli", designTechnique: "Embroidery", inStock: true, createdRank: 81 },
-  { id: "botanica-deep-sea", name: "Elphino Deep Sea Coral Tee", category: "Round Necks", style: "Graphic", price: 24, colors: ["Deep Sea"], sizes: ["S", "M", "L", "XL", "XXL"], fit: "Regular", image: "/assets/elphino/designer-themes/botanica/deep-sea/front.webp", backImage: "/assets/elphino/designer-themes/botanica/deep-sea/back.webp", designConcept: "Botanica Collection · Sea Fan Coral Plant", designTechnique: "Embroidery", inStock: true, createdRank: 80 },
-  { id: "botanica-desert-seed", name: "Elphino Desert Seed Tee", category: "Round Necks", style: "Graphic", price: 24, colors: ["Desert Seed"], sizes: ["S", "M", "L", "XL", "XXL"], fit: "Regular", image: "/assets/elphino/designer-themes/botanica/desert-seed/front.webp", backImage: "/assets/elphino/designer-themes/botanica/desert-seed/back.webp", designConcept: "Botanica Collection · Banksia Serrata", designTechnique: "Embroidery", inStock: true, createdRank: 79 },
-  { id: "botanica-graphite-root", name: "Elphino Graphite Root Tee", category: "Round Necks", style: "Graphic", price: 24, colors: ["Graphite Root"], sizes: ["S", "M", "L", "XL", "XXL"], fit: "Regular", image: "/assets/elphino/designer-themes/botanica/graphite-root/front.webp", backImage: "/assets/elphino/designer-themes/botanica/graphite-root/back.webp", designConcept: "Botanica Collection · Driftwood Root System", designTechnique: "Embroidery", inStock: true, createdRank: 78 },
-  { id: "botanica-sage-nepenthes", name: "Elphino Sage Nepenthes Tee", category: "Round Necks", style: "Graphic", price: 24, colors: ["Sage Nepenthes"], sizes: ["S", "M", "L", "XL", "XXL"], fit: "Regular", image: "/assets/elphino/designer-themes/botanica/sage-nepenthes/front.webp", backImage: "/assets/elphino/designer-themes/botanica/sage-nepenthes/back.webp", designConcept: "Botanica Collection · Nepenthes Rajah", designTechnique: "Embroidery", inStock: true, createdRank: 77 },
-  { id: "botanica-golden-ochre", name: "Elphino Golden Ochre Bonsai Tee", category: "Round Necks", style: "Graphic", price: 24, colors: ["Golden Ochre"], sizes: ["S", "M", "L", "XL", "XXL"], fit: "Regular", image: "/assets/elphino/designer-themes/botanica/golden-ochre/front.webp", backImage: "/assets/elphino/designer-themes/botanica/golden-ochre/back.webp", designConcept: "Botanica Collection · Bonsai Juniper", designTechnique: "Embroidery", inStock: true, createdRank: 76 },
+  { id: "botanica-brown-earth", name: "Elphino Ancient Fern Tee", category: "Round Necks", style: "Graphic", price: 24, colors: ["Brown Earth"], sizes: ["S", "M", "L", "XL", "XXL"], fit: "Regular", image: "/assets/elphino/designer-themes/botanica/brown-earth/front.webp", backImage: "/assets/elphino/designer-themes/botanica/brown-earth/back.webp", designConcept: "Ancient Fern", designTechnique: "Embroidery", status: "NEW", inStock: true, createdRank: 85 },
+  { id: "botanica-bamboo-grove", name: "Elphino Bamboo Grove Tee", category: "Round Necks", style: "Graphic", price: 24, colors: ["Bamboo Grove"], sizes: ["S", "M", "L", "XL", "XXL"], fit: "Regular", image: "/assets/elphino/designer-themes/botanica/bamboo-grove/front.webp", backImage: "/assets/elphino/designer-themes/botanica/bamboo-grove/back.webp", designConcept: "Bambusa Vulgaris", designTechnique: "Embroidery", status: "NEW", inStock: true, createdRank: 84 },
+  { id: "botanica-ivory-palm", name: "Elphino Ivory Palm Tee", category: "Round Necks", style: "Graphic", price: 24, colors: ["Ivory Palm"], sizes: ["S", "M", "L", "XL", "XXL"], fit: "Regular", image: "/assets/elphino/designer-themes/botanica/ivory-palm/front.webp", backImage: "/assets/elphino/designer-themes/botanica/ivory-palm/back.webp", designConcept: "Corypha Umbraculifera", designTechnique: "Embroidery", status: "NEW", inStock: true, createdRank: 83 },
+  { id: "botanica-slate-agave", name: "Elphino Slate Agave Tee", category: "Round Necks", style: "Graphic", price: 24, colors: ["Slate Agave"], sizes: ["S", "M", "L", "XL", "XXL"], fit: "Regular", image: "/assets/elphino/designer-themes/botanica/slate-agave/front.webp", backImage: "/assets/elphino/designer-themes/botanica/slate-agave/back.webp", designConcept: "Agave Americana", designTechnique: "Embroidery", inStock: true, createdRank: 82 },
+  { id: "botanica-plum-thorne", name: "Elphino Plum Thorne Tee", category: "Round Necks", style: "Graphic", price: 24, colors: ["Plum Thorne"], sizes: ["S", "M", "L", "XL", "XXL"], fit: "Regular", image: "/assets/elphino/designer-themes/botanica/plum-thorne/front.webp", backImage: "/assets/elphino/designer-themes/botanica/plum-thorne/back.webp", designConcept: "Euphorbia Tirucalli", designTechnique: "Embroidery", inStock: true, createdRank: 81 },
+  { id: "botanica-deep-sea", name: "Elphino Deep Sea Coral Tee", category: "Round Necks", style: "Graphic", price: 24, colors: ["Deep Sea"], sizes: ["S", "M", "L", "XL", "XXL"], fit: "Regular", image: "/assets/elphino/designer-themes/botanica/deep-sea/front.webp", backImage: "/assets/elphino/designer-themes/botanica/deep-sea/back.webp", designConcept: "Sea Fan Coral Plant", designTechnique: "Embroidery", inStock: true, createdRank: 80 },
+  { id: "botanica-desert-seed", name: "Elphino Desert Seed Tee", category: "Round Necks", style: "Graphic", price: 24, colors: ["Desert Seed"], sizes: ["S", "M", "L", "XL", "XXL"], fit: "Regular", image: "/assets/elphino/designer-themes/botanica/desert-seed/front.webp", backImage: "/assets/elphino/designer-themes/botanica/desert-seed/back.webp", designConcept: "Banksia Serrata", designTechnique: "Embroidery", inStock: true, createdRank: 79 },
+  { id: "botanica-graphite-root", name: "Elphino Graphite Root Tee", category: "Round Necks", style: "Graphic", price: 24, colors: ["Graphite Root"], sizes: ["S", "M", "L", "XL", "XXL"], fit: "Regular", image: "/assets/elphino/designer-themes/botanica/graphite-root/front.webp", backImage: "/assets/elphino/designer-themes/botanica/graphite-root/back.webp", designConcept: "Driftwood Root System", designTechnique: "Embroidery", inStock: true, createdRank: 78 },
+  { id: "botanica-sage-nepenthes", name: "Elphino Sage Nepenthes Tee", category: "Round Necks", style: "Graphic", price: 24, colors: ["Sage Nepenthes"], sizes: ["S", "M", "L", "XL", "XXL"], fit: "Regular", image: "/assets/elphino/designer-themes/botanica/sage-nepenthes/front.webp", backImage: "/assets/elphino/designer-themes/botanica/sage-nepenthes/back.webp", designConcept: "Nepenthes Rajah", designTechnique: "Embroidery", inStock: true, createdRank: 77 },
+  { id: "botanica-golden-ochre", name: "Elphino Golden Ochre Bonsai Tee", category: "Round Necks", style: "Graphic", price: 24, colors: ["Golden Ochre"], sizes: ["S", "M", "L", "XL", "XXL"], fit: "Regular", image: "/assets/elphino/designer-themes/botanica/golden-ochre/front.webp", backImage: "/assets/elphino/designer-themes/botanica/golden-ochre/back.webp", designConcept: "Bonsai Juniper", designTechnique: "Embroidery", inStock: true, createdRank: 76 },
+];
+
+const botanicaColors = ["Ivory", "Sand Beige", "Forest Green", "Charcoal Black", "Space Navy"] as const;
+const botanicaSlug: Record<(typeof botanicaColors)[number], string> = { Ivory: "ivory", "Sand Beige": "sand-beige", "Forest Green": "forest-green", "Charcoal Black": "charcoal-black", "Space Navy": "space-navy" };
+function botanicaMedia(folder: string) {
+  const base = `/assets/elphino/designer-themes/botanica-v2/${folder}`;
+  return {
+    colors: [...botanicaColors],
+    image: `${base}/ivory-front.webp`,
+    backImage: `${base}/ivory-back.webp`,
+    colorImages: Object.fromEntries(botanicaColors.map((color) => [color, `${base}/${botanicaSlug[color]}-front.webp`])),
+    colorBackImages: Object.fromEntries(botanicaColors.map((color) => [color, `${base}/${botanicaSlug[color]}-back.webp`])),
+  };
+}
+
+// Botanica collection: one product per category, each available in five colorways.
+const botanicaCollectionProducts: ElphinoProduct[] = [
+  {
+    id: "elphino-botanica-tropical-leaf-tee", name: "Elphino Tropical Leaf Round Neck", category: "Round Necks", style: "Graphic", price: 24, sizes: ["S", "M", "L", "XL", "XXL"], fit: "Regular",
+    ...botanicaMedia("tee"),
+    detailImages: [
+      { src: "/assets/elphino/designer-themes/botanica-v2/tee/detail-1.webp", label: "Yarn and material" },
+      { src: "/assets/elphino/designer-themes/botanica-v2/tee/detail-2.webp", label: "Inside construction" },
+      { src: "/assets/elphino/designer-themes/botanica-v2/tee/detail-3.webp", label: "Complete showcase" },
+    ],
+    collection: "botanica", designConcept: "Botanica · Tropical Leaf", designTechnique: "Screen Print",
+    description: "Monstera and palm leaves wrap the front and back of a soft round neck in a combed cotton blend (80% cotton, 20% polyester) with a loopback terry inside.",
+    status: "NEW", inStock: true, createdRank: 40,
+  },
+  {
+    id: "elphino-botanica-pine-forest-shirt", name: "Elphino Pine Forest Button-Up Shirt", category: "Shirts", style: "Designer", price: 24, sizes: ["S", "M", "L", "XL", "XXL"], fit: "Regular",
+    ...botanicaMedia("shirt"),
+    detailImages: [
+      { src: "/assets/elphino/designer-themes/botanica-v2/shirt/detail-1.webp", label: "Fabric, yarn and inside" },
+      { src: "/assets/elphino/designer-themes/botanica-v2/shirt/detail-2.webp", label: "Complete showcase" },
+    ],
+    collection: "botanica", designConcept: "Botanica · Pine Forest", designTechnique: "Screen Print",
+    description: "A pine forest skyline rises from the hem of a short-sleeve button-up in cotton poplin, woven from combed compact ring-spun cotton with premium buttons.",
+    status: "NEW", inStock: true, createdRank: 39,
+  },
+  {
+    id: "elphino-botanica-tropical-leaf-hoodie", name: "Elphino Tropical Leaf Hoodie", category: "Hoodies", style: "Designer", price: 40, sizes: ["S", "M", "L", "XL", "XXL"], fit: "Regular",
+    ...botanicaMedia("hoodie"),
+    detailImages: [
+      { src: "/assets/elphino/designer-themes/botanica-v2/hoodie/detail-1.webp", label: "Fabric, blend and inside" },
+      { src: "/assets/elphino/designer-themes/botanica-v2/hoodie/detail-2.webp", label: "Cuff engineering" },
+    ],
+    collection: "botanica", designConcept: "Botanica · Tropical Leaf", designTechnique: "Screen Print",
+    description: "Premium three-end French terry in 100% combed compact ring-spun cotton (300 ± 15 GSM) with an unbrushed loopback interior and double-layer 2x2 rib cuffs (95% cotton, 5% spandex).",
+    status: "NEW", inStock: true, createdRank: 38,
+  },
 ];
 
 const stateRoundNeckProducts: ElphinoProduct[] = stateRoundNeckDesigns.map((design, index) => ({
@@ -149,7 +208,7 @@ const elphinoBrandPlacement = {
   back: "ELPHINO wordmark · centered at the lower back hem",
 } as const;
 
-export const elphinoProducts: ElphinoProduct[] = [...baseElphinoProducts, ...botanicaProducts, ...stateRoundNeckProducts].map((product) => ({
+export const elphinoProducts: ElphinoProduct[] = [...baseElphinoProducts, ...botanicaProducts, ...botanicaCollectionProducts, ...stateRoundNeckProducts].map((product) => ({
   ...product,
   brandPlacement: elphinoBrandPlacement,
 }));

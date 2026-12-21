@@ -27,6 +27,7 @@ export function ProductExperience({ product }: { product: StorefrontProductDto }
             <h1 className="mt-3 font-serif text-[clamp(2.4rem,5vw,4.8rem)] leading-[.96]">{product.name}</h1>
             <p className="mt-5 text-xl font-semibold">${product.price.toFixed(2)}</p>
             <p className="mt-5 max-w-xl text-sm leading-7 text-black/65">{product.designConcept ? `${product.designConcept} expressed through ${product.designTechnique?.toLowerCase()},` : "Original Elphino artwork on"} rich, breathable cotton. Designed for everyday movement with a clean, youthful silhouette.</p>
+            {product.collection && product.description ? <p className="mt-3 max-w-xl text-sm leading-7 text-black/65">{product.description}</p> : null}
 
             {product.brandPlacement ? <section aria-labelledby="brand-placement-title" className="mt-7 border-y border-black/15 py-5">
               <div className="flex items-center gap-3"><span className="grid size-10 shrink-0 place-items-center rounded-full bg-black text-white"><Shirt className="size-4" /></span><div><h2 className="text-[11px] font-semibold uppercase tracking-[0.16em]" id="brand-placement-title">Elphino signature placement</h2><p className="mt-1 text-xs text-black/50">Applied consistently to every garment.</p></div></div>
@@ -36,7 +37,7 @@ export function ProductExperience({ product }: { product: StorefrontProductDto }
             <fieldset className="mt-8 border-t border-black/15 pt-6">
               <legend className="text-[11px] font-semibold uppercase tracking-[0.16em]">Color <span className="ml-2 font-normal normal-case tracking-normal text-black/55">{color}</span></legend>
               <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">{product.colors.map((value, index) => <button aria-label={`Select ${value}`} aria-pressed={color === value} className={`flex min-h-14 items-center gap-3 border px-3 text-left transition-colors ${color === value ? "border-black bg-black text-white" : "border-black/20"}`} key={value} onClick={() => setColor(value)} type="button"><span className="size-7 shrink-0 rounded-full border border-current/20" style={{ background: colorHex[value] }} /><span><span className="block text-[10px] font-semibold uppercase tracking-[0.1em]">{value}</span>{index === 0 ? <span className="mt-0.5 block text-[8px] uppercase tracking-[0.1em] opacity-65">Recommended</span> : null}</span></button>)}</div>
-              {product.poloDesign ? <p className="mt-3 max-w-lg text-xs leading-5 text-black/55">Each colorway uses adjusted artwork threads and print tones so the design remains clear on the selected cotton base.</p> : null}
+              {product.poloDesign || product.colorBackImages ? <p className="mt-3 max-w-lg text-xs leading-5 text-black/55">Each colorway uses adjusted artwork threads and print tones so the design remains clear on the selected cotton base.</p> : null}
             </fieldset>
 
             <fieldset className="mt-7 border-t border-black/15 pt-6">
@@ -58,12 +59,26 @@ export function ProductExperience({ product }: { product: StorefrontProductDto }
 
 function ZoomProductImage({ color, product }: { color: string; product: StorefrontProductDto }) {
   const [zoomed, setZoomed] = useState(false);
-  const [view, setView] = useState<"front" | "back">("front");
+  const [index, setIndex] = useState(0);
   const [origin, setOrigin] = useState({ x: 50, y: 50 });
   const swipeStartX = useRef<number | null>(null);
+  const frontImage = product.colorImages?.[color] || product.image;
+  const backImage = product.colorBackImages?.[color] || product.backImage;
+  const slides = [
+    { src: frontImage, label: "Front" },
+    ...(backImage ? [{ src: backImage, label: "Back" }] : []),
+    ...(product.detailImages ?? []),
+  ];
+  const current = Math.min(index, slides.length - 1);
+  const slide = slides[current];
+  const multiple = slides.length > 1;
   const move = (event: MouseEvent<HTMLDivElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
     setOrigin({ x: ((event.clientX - rect.left) / rect.width) * 100, y: ((event.clientY - rect.top) / rect.height) * 100 });
+  };
+  const go = (next: number) => {
+    setIndex((next + slides.length) % slides.length);
+    setZoomed(false);
   };
   const startTouch = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== "mouse") swipeStartX.current = event.clientX;
@@ -72,29 +87,21 @@ function ZoomProductImage({ color, product }: { color: string; product: Storefro
     if (event.pointerType === "mouse" || swipeStartX.current === null) return;
     const distance = event.clientX - swipeStartX.current;
     swipeStartX.current = null;
-    if (product.backImage && Math.abs(distance) >= 42) {
-      setZoomed(false);
-      setView(distance < 0 ? "back" : "front");
+    if (multiple && Math.abs(distance) >= 42) {
+      go(distance < 0 ? current + 1 : current - 1);
       return;
     }
     setZoomed((value) => !value);
   };
   const zoomStyle = { transform: zoomed ? "scale(2.05)" : "scale(1)", transformOrigin: `${origin.x}% ${origin.y}%` };
-  const frontImage = product.colorImages?.[color] || product.image;
-  const image = view === "back" && product.backImage ? product.backImage : frontImage;
-  const selectView = (nextView: "front" | "back") => {
-    setView(nextView);
-    setZoomed(false);
-  };
 
   return <div className="mx-auto w-full max-w-[720px]">
-    <div aria-label={`${view} view of ${product.name} in ${color}. Hover or tap to zoom.`} className={`group relative h-[clamp(440px,68vh,700px)] touch-pan-y overflow-hidden bg-[#252525] ${zoomed ? "cursor-zoom-out" : "cursor-zoom-in"}`} onMouseEnter={() => setZoomed(true)} onMouseLeave={() => setZoomed(false)} onMouseMove={move} onPointerCancel={() => { swipeStartX.current = null; }} onPointerDown={startTouch} onPointerUp={finishTouch} role="img">
-      <div className="relative h-full w-full transition-transform duration-300" style={zoomStyle}><Image alt={`${view} view of ${product.name} in ${color}`} className="object-contain" fill priority sizes="(max-width: 1023px) 100vw, 720px" src={image} /></div>
-      {product.backImage ? <><button aria-label="Show front view" className="absolute left-3 top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-black/75 text-white" onClick={(event) => { event.stopPropagation(); selectView("front"); }} type="button"><ChevronLeft className="size-5" /></button><button aria-label="Show back view" className="absolute right-3 top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-black/75 text-white" onClick={(event) => { event.stopPropagation(); selectView("back"); }} type="button"><ChevronRight className="size-5" /></button><span className="pointer-events-none absolute left-1/2 top-4 -translate-x-1/2 bg-black/75 px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.14em] text-white">{view === "front" ? "1" : "2"} of 2 · {view}</span></> : null}
-      <span className="pointer-events-none absolute bottom-4 right-4 inline-flex items-center gap-2 bg-black/70 px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.14em] text-white"><Maximize2 className="size-3.5" /> Hover or tap to zoom</span>
+    <div aria-label={`${slide.label} image of ${product.name} in ${color}. Hover or tap to zoom.`} className={`group relative h-[clamp(440px,68vh,700px)] touch-pan-y overflow-hidden bg-[#252525] ${zoomed ? "cursor-zoom-out" : "cursor-zoom-in"}`} onMouseEnter={() => setZoomed(true)} onMouseLeave={() => setZoomed(false)} onMouseMove={move} onPointerCancel={() => { swipeStartX.current = null; }} onPointerDown={startTouch} onPointerUp={finishTouch} role="img">
+      <div className="relative h-full w-full transition-transform duration-300" style={zoomStyle}><Image alt={`${slide.label} image of ${product.name} in ${color}`} className="object-contain" fill priority sizes="(max-width: 1023px) 100vw, 720px" src={slide.src} /></div>
+      {multiple ? <><button aria-label="Previous image" className="absolute left-3 top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-black/75 text-white" onClick={(event) => { event.stopPropagation(); go(current - 1); }} type="button"><ChevronLeft className="size-5" /></button><button aria-label="Next image" className="absolute right-3 top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-black/75 text-white" onClick={(event) => { event.stopPropagation(); go(current + 1); }} type="button"><ChevronRight className="size-5" /></button><span className="pointer-events-none absolute left-1/2 top-4 -translate-x-1/2 whitespace-nowrap bg-black/75 px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.14em] text-white">{current + 1} of {slides.length} · {slide.label}</span></> : null}
     </div>
-    {product.backImage ? <div aria-label="Choose garment view" className="mt-3 grid grid-cols-2 gap-3" role="group"><button aria-pressed={view === "front"} className={`flex min-h-14 items-center gap-3 border px-3 text-left ${view === "front" ? "border-black bg-black text-white" : "border-black/20"}`} onClick={() => selectView("front")} type="button"><span className="relative block h-12 w-10 shrink-0 overflow-hidden bg-[#252525]"><Image alt="Front thumbnail" className="object-contain" fill sizes="40px" src={frontImage} /></span><span className="text-[10px] font-semibold uppercase tracking-[0.16em]">Front</span></button><button aria-pressed={view === "back"} className={`flex min-h-14 items-center gap-3 border px-3 text-left ${view === "back" ? "border-black bg-black text-white" : "border-black/20"}`} onClick={() => selectView("back")} type="button"><span className="relative block h-12 w-10 shrink-0 overflow-hidden bg-[#252525]"><Image alt="Back thumbnail" className="object-contain" fill sizes="40px" src={product.backImage} /></span><span className="text-[10px] font-semibold uppercase tracking-[0.16em]">Back</span></button></div> : null}
-    <p className="mt-3 text-center text-[10px] uppercase tracking-[0.14em] text-black/50">{product.backImage ? `${view} view · swipe left or right · ` : ""}Move across the image to inspect cotton texture and artwork</p>
+    {multiple ? <div aria-label="Choose product image" className="mt-3 flex gap-2 overflow-x-auto pb-1" role="group">{slides.map((item, itemIndex) => <button aria-label={`Show ${item.label} image`} aria-pressed={current === itemIndex} className={`relative h-20 w-16 shrink-0 overflow-hidden border-2 bg-[#252525] sm:h-24 sm:w-20 ${current === itemIndex ? "border-black" : "border-transparent opacity-75 hover:opacity-100"}`} key={`${item.src}-${itemIndex}`} onClick={() => go(itemIndex)} type="button"><Image alt="" className="object-cover" fill sizes="80px" src={item.src} /></button>)}</div> : null}
+    <p className="mt-3 text-center text-[10px] uppercase tracking-[0.14em] text-black/50">{multiple ? `${slides.length} images · tap a thumbnail or swipe · ` : ""}Move across the image to inspect cotton texture and artwork</p>
   </div>;
 }
 

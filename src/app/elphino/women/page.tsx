@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 const categories = [
   { name: "Graphic Tees", copy: "Bold artwork from the Cosmic Journey, Zen Samurai and GeoCraft themes.", image: "/images/elphino/women/graphic-tees.webp", href: "/elphino/designer-themes/cosmic-journey" },
-  { name: "Embroidered Tees", copy: "Botanica's gold-thread botanicals on soft ivory cotton.", image: "/images/elphino/women/embroidered-tees.webp", href: "/elphino/designer-themes/botanica" },
+  { name: "Botanica", copy: "Tropical leaf and pine forest designs, five colors each.", image: "/images/elphino/women/embroidered-tees.webp", href: "/elphino/designer-themes/botanica" },
   { name: "Polos", copy: "Thread-work polos for sharp, easy days.", image: "/images/elphino/women/polos.webp", href: "/elphino/collections?category=Polos#shop" },
   { name: "Hoodies", copy: "Heavyweight comfort in relaxed shapes.", image: "/images/elphino/women/hoodies.webp", href: "/elphino/collections?category=Hoodies#shop" },
 ];

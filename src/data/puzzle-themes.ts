@@ -14,7 +14,6 @@ const sources = [
   { slug: "zen-samurai", name: "Zen Samurai", tagline: "Discipline, honour and calm strength.", prefix: "zen-samurai-" },
   { slug: "cosmic-journey", name: "Cosmic Journey", tagline: "Orbit, wonder and discovery.", prefix: "cosmic-journey-" },
   { slug: "geocraft", name: "GeoCraft", tagline: "Animals drawn in clean geometry.", prefix: "geocraft-" },
-  { slug: "botanica", name: "Botanica", tagline: "Leaf, root and bloom in embroidery.", prefix: "botanica-" },
 ];
 
 export const puzzleThemes: PuzzleTheme[] = sources.map((source) => ({
