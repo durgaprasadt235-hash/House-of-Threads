@@ -22,13 +22,13 @@ export default function SizeGuidePage() {
           <h1 className="text-balance font-serif text-[clamp(2.8rem,6vw,4.75rem)] leading-[1.02]">Size Guide</h1>
           <p className="mt-5 max-w-[62ch] text-base leading-7 text-black/70">Elphino tees, polos and hoodies are cut in a regular fit. Measure your body, then choose the size that matches your chest. Between sizes? Size up for a relaxed look.</p>
           <div className="mt-10 overflow-x-auto border border-black/12 bg-white/50">
-            <table className="w-full min-w-[480px] text-left text-sm tabular-nums">
+            <table className="w-full text-left text-[13px] tabular-nums sm:text-sm">
               <caption className="sr-only">Elphino body measurements by size</caption>
               <thead className="bg-[#171713] text-[11px] uppercase tracking-[0.14em] text-white">
-                <tr><th className="px-5 py-4 font-semibold" scope="col">Size</th><th className="px-5 py-4 font-semibold" scope="col">Chest (in)</th><th className="px-5 py-4 font-semibold" scope="col">Chest (cm)</th><th className="px-5 py-4 font-semibold" scope="col">Waist (in)</th></tr>
+                <tr><th className="px-3 py-4 sm:px-5 font-semibold" scope="col">Size</th><th className="px-3 py-4 sm:px-5 font-semibold" scope="col">Chest (in)</th><th className="px-3 py-4 sm:px-5 font-semibold" scope="col">Chest (cm)</th><th className="px-3 py-4 sm:px-5 font-semibold" scope="col">Waist (in)</th></tr>
               </thead>
               <tbody className="divide-y divide-black/10">
-                {rows.map(([size, inch, cm, waist]) => <tr key={size}><th className="px-5 py-4 font-semibold" scope="row">{size}</th><td className="px-5 py-4">{inch}</td><td className="px-5 py-4">{cm}</td><td className="px-5 py-4">{waist}</td></tr>)}
+                {rows.map(([size, inch, cm, waist]) => <tr key={size}><th className="px-3 py-4 sm:px-5 font-semibold" scope="row">{size}</th><td className="px-3 py-4 sm:px-5">{inch}</td><td className="px-3 py-4 sm:px-5">{cm}</td><td className="px-3 py-4 sm:px-5">{waist}</td></tr>)}
               </tbody>
             </table>
           </div>
