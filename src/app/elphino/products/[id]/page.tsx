@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 import { ProductExperience } from "@/components/elphino/products/product-experience";
 import { Header } from "@/components/home/header";
+import { PuzzlePieceCallout } from "@/components/elphino/puzzle/puzzle-piece-callout";
 import { SiteFooter } from "@/components/site/site-footer";
 import { getActiveElphinoProductIds, getElphinoProductById } from "@/services/catalog";
 
@@ -24,5 +25,5 @@ export default async function ElphinoProductPage({ params }: ProductPageProps) {
   const product = await getElphinoProductById(id);
   if (!product) notFound();
 
-  return <main className="min-h-screen bg-[#f1eadf] text-[#151515]"><Header active="Elphino" /><ProductExperience product={product} /><SiteFooter /></main>;
+  return <main className="min-h-screen bg-[#f1eadf] text-[#151515]"><Header active="Elphino" /><ProductExperience product={product} /><PuzzlePieceCallout productId={product.id} /><SiteFooter /></main>;
 }

@@ -9,7 +9,7 @@ const BASE = "https://theoutfitco.online";
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const staticPaths = [
-    "", "/elphino/collections", "/elphino/designer", "/elphino/designer-themes", "/elphino/themes",
+    "", "/elphino/collections", "/elphino/women", "/elphino/puzzle", "/elphino/designer", "/elphino/designer-themes", "/elphino/themes",
     "/elphino/designer-themes/zen-samurai", "/elphino/designer-themes/cosmic-journey", "/elphino/designer-themes/geocraft", "/elphino/designer-themes/botanica",
     "/walker", "/walker/collections", "/try-on",
     "/about", "/contact", "/help", "/shipping", "/returns", "/size-guide", "/terms", "/privacy", "/cookies",

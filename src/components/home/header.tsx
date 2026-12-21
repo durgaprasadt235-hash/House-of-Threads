@@ -1,6 +1,6 @@
 "use client";
 
-import { Brush, ChevronDown, Heart, Home, MapPin, Menu, Search, Shirt, ShoppingBag, UserRound, X } from "lucide-react";
+import { Brush, ChevronDown, Puzzle, Sparkles, Heart, Home, MapPin, Menu, Search, Shirt, ShoppingBag, UserRound, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -8,7 +8,8 @@ import { useEffect, useState } from "react";
 import { Monogram } from "@/components/home/monogram";
 
 const navigation = [
-  { label: "Men", href: "/#brands" },
+  { label: "Men", href: "/elphino/collections" },
+  { label: "Women", href: "/elphino/women" },
   { label: "The Walker Company", href: "/walker" },
   { label: "Stories", href: "/#stories" },
 ];
@@ -17,6 +18,8 @@ const elphinoNavigation = [
   { label: "Regular Collections", description: "Shop everyday Elphino pieces", href: "/elphino/collections", icon: Shirt },
   { label: "Designer Collections", description: "Art-led statement designs", href: "/elphino/designer", icon: Brush },
   { label: "Theme Concepts", description: "Explore places, states & stories", href: "/elphino/designer-themes", icon: MapPin },
+  { label: "Women", description: "Elphino artwork, cut for her", href: "/elphino/women", icon: Sparkles },
+  { label: "Puzzle Collection", description: "Scan, collect 8 pieces, earn rewards", href: "/elphino/puzzle", icon: Puzzle },
 ];
 
 export function Header({ active }: { active?: string }) {
@@ -95,11 +98,11 @@ export function Header({ active }: { active?: string }) {
       </div>
       <div className={`overflow-hidden transition-[max-height,opacity] duration-500 lg:hidden ${menuOpen ? "max-h-[34rem] opacity-100" : "max-h-0 opacity-0"}`}>
         <nav aria-label="Mobile navigation" className="border-t border-white/10 px-6 py-5">
-          {isBrandPage ? <Link className="block border-b border-white/8 py-3 text-xs font-medium uppercase tracking-[0.2em] text-white/85" href="/" onClick={() => setMenuOpen(false)}>Home</Link> : <Link className="block border-b border-white/8 py-3 text-xs font-medium uppercase tracking-[0.2em] text-white/85" href="/#brands" onClick={() => setMenuOpen(false)}>Men</Link>}
+          {isBrandPage ? <Link className="block border-b border-white/8 py-3 text-xs font-medium uppercase tracking-[0.2em] text-white/85" href="/" onClick={() => setMenuOpen(false)}>Home</Link> : <Link className="block border-b border-white/8 py-3 text-xs font-medium uppercase tracking-[0.2em] text-white/85" href="/elphino/collections" onClick={() => setMenuOpen(false)}>Men</Link>}
           <div className="border-b border-white/8 py-3">
             <Link aria-current={isElphino ? "page" : undefined} className={`block text-xs font-semibold uppercase tracking-[0.2em] ${isElphino ? "text-[#e9b85f]" : "text-white/85"}`} href="/elphino/collections" onClick={() => setMenuOpen(false)}>Elphino</Link>
             <div className="mt-2 border-l border-[#e9b85f]/35 pl-4">
-              {elphinoNavigation.map((item) => <Link className="flex items-center gap-3 py-2 text-[11px] uppercase tracking-[0.16em] text-white/65 hover:text-[#e9b85f]" href={item.href} key={item.label} onClick={() => setMenuOpen(false)}><item.icon className="size-4" />{item.label}</Link>)}
+              {elphinoNavigation.map((item) => <Link className="flex min-h-11 items-center gap-3 py-2 text-[11px] uppercase tracking-[0.16em] text-white/65 hover:text-[#e9b85f]" href={item.href} key={item.label} onClick={() => setMenuOpen(false)}><item.icon className="size-4" />{item.label}</Link>)}
             </div>
           </div>
           {navigation.slice(1).map((item) => <Link aria-current={active === item.label ? "page" : undefined} className={`block border-b border-white/8 py-3 text-xs font-medium uppercase tracking-[0.2em] ${active === item.label ? "text-[#e9b85f]" : "text-white/85"}`} href={item.href} key={item.label} onClick={() => setMenuOpen(false)}>{item.label}</Link>)}

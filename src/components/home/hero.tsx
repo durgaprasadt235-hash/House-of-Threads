@@ -262,26 +262,28 @@ export function Hero() {
       })}
 
       {/* Vertical dot rail */}
-      <div className="absolute right-3 top-1/2 z-20 flex -translate-y-1/2 flex-col items-center gap-2.5 lg:right-6">
+      <div className="absolute right-3 top-1/2 z-20 flex -translate-y-1/2 flex-col items-center lg:right-6">
         {Array.from({ length: totalSlides }).map((_, index) => (
           <button
             aria-current={active === index}
             aria-label={index === 0 ? "Show main home hero" : `Show slide ${index}: ${slides[index - 1].eyebrow}`}
-            className={`rounded-full transition-all duration-500 ${active === index ? "h-7 w-[3px] bg-[#d5a25d]" : "size-[5px] bg-white/35 hover:bg-white/65"}`}
+            className="group grid min-h-8 w-11 place-items-center"
             key={index}
             onClick={() => goTo(index)}
             type="button"
-          />
+          >
+            <span aria-hidden="true" className={`block rounded-full transition-all duration-500 ${active === index ? "h-7 w-[3px] bg-[#d5a25d]" : "size-[5px] bg-white/35 group-hover:bg-white/65"}`} />
+          </button>
         ))}
       </div>
 
       {/* Gold-thread progress segments */}
-      <div className="absolute inset-x-5 bottom-2 z-20 flex gap-1.5 sm:inset-x-8 lg:inset-x-16">
+      <div className="absolute inset-x-5 bottom-0 z-20 flex gap-1.5 sm:inset-x-8 lg:inset-x-16">
         {Array.from({ length: totalSlides }).map((_, index) => (
           <button
             aria-current={active === index}
             aria-label={index === 0 ? "Show main home hero" : `Show slide ${index}: ${slides[index - 1].eyebrow}`}
-            className="group flex h-6 flex-1 items-center"
+            className="group flex h-11 flex-1 items-center"
             key={index}
             onClick={() => goTo(index)}
             type="button"

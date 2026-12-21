@@ -47,10 +47,10 @@ export default function GeoCraftCollectionPage() {
                   <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-[#99651f]">GeoCraft · Front + back</p>
                   <div className="mt-1 flex items-start justify-between gap-3">
                     <div>
-                      <h2 className="text-base font-medium"><Link className="underline-offset-4 hover:underline" href={`/elphino/products/${product.id}`}>{product.name}</Link></h2>
+                      <h2 className="text-base font-medium"><Link className="inline-block py-2 underline-offset-4 hover:underline" href={`/elphino/products/${product.id}`}>{product.name}</Link></h2>
                       <p className="mt-2 text-sm font-semibold">${product.price.toFixed(2)}</p>
                     </div>
-                    <Link aria-label={`Open ${product.name}`} className="grid size-9 shrink-0 place-items-center rounded-full bg-black text-white" href={`/elphino/products/${product.id}`}><ArrowRight className="size-4" /></Link>
+                    <Link aria-label={`Open ${product.name}`} className="grid size-11 shrink-0 place-items-center rounded-full bg-black text-white" href={`/elphino/products/${product.id}`}><ArrowRight className="size-4" /></Link>
                   </div>
                   <div className="mt-3 flex items-center gap-2 text-[10px] uppercase tracking-[0.12em] text-black/60">
                     <span className="size-3.5 rounded-full border border-black/20" style={{ backgroundColor: colorHex[product.colors[0]] }} />
