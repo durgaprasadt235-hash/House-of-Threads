@@ -428,3 +428,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .garment-card-front { opacity: 1; }
   .garment-card-back { opacity: 0; }
 }
+
+.info-copy a {
+  color: #171713;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: #a66d27;
+  text-underline-offset: 4px;
+}
+.info-copy a:hover { color: #8a5a1f; }

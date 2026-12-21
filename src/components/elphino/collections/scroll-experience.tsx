@@ -209,9 +209,9 @@ export function ElphinoScrollExperience() {
             <p className="text-[10px] font-semibold uppercase tracking-[0.32em]" style={{ color: GOLD }}>
               {piece.category} · The Rail
             </p>
-            <h1 className="mt-2 font-serif text-4xl leading-[1.04] sm:text-5xl" id="collections-heading">
+            <h2 className="mt-2 font-serif text-4xl leading-[1.04] sm:text-5xl" id="collections-heading">
               {piece.name} <span className="italic">{piece.colorway}</span>
-            </h1>
+            </h2>
             <p className="mt-3 max-w-[260px] text-sm leading-6 text-black/55">{piece.note}</p>
             <button
               className="mt-5 inline-flex items-center gap-2 border-b border-black/70 pb-1 text-[11px] font-semibold uppercase tracking-[0.24em] transition-colors hover:text-[#b67f3a]"

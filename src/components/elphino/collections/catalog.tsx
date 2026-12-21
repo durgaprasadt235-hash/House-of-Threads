@@ -100,7 +100,7 @@ export function CollectionsCatalog({ initialFilters, products }: { initialFilter
       <section className="bg-[#f1eadf] px-5 py-16 text-[#151515] sm:px-8 lg:px-12 lg:py-20" id="catalog">
         <div className="mx-auto max-w-[1500px]">
           <div className="flex flex-col justify-between gap-5 border-b border-black/15 pb-7 sm:flex-row sm:items-end">
-            <div><p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#8f3047]">Development catalog</p><h2 className="mt-2 text-3xl font-medium uppercase tracking-[0.12em] sm:text-4xl">Shop Elphino — {filteredProducts.length} {filteredProducts.length === 1 ? "Piece" : "Pieces"}</h2></div>
+            <div><p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#8f3047]">Elphino regular collection</p><h2 className="mt-2 text-3xl font-medium uppercase tracking-[0.12em] sm:text-4xl">Shop Elphino — {filteredProducts.length} {filteredProducts.length === 1 ? "Piece" : "Pieces"}</h2></div>
             <div className="flex gap-3 lg:hidden"><button className="inline-flex min-h-11 items-center gap-2 border border-black/40 px-4 text-[11px] font-semibold uppercase tracking-[0.15em]" onClick={() => setDrawerOpen(true)} type="button"><SlidersHorizontal className="size-4" /> Filter</button><SortSelect sort={sort} setSort={setSort} /></div>
             <div className="hidden lg:block"><SortSelect sort={sort} setSort={setSort} /></div>
           </div>

@@ -7,7 +7,7 @@ import { ThemeStateCatalog } from "@/components/elphino/designer-themes/theme-st
 import { Header } from "@/components/home/header";
 import { designerThemeStates } from "@/data/designer-themes";
 
-export const metadata: Metadata = { title: "Elphino Theme Concepts | The Outfit Co.", description: "Explore state-inspired Elphino artwork as individual premium-cotton designs." };
+export const metadata: Metadata = { title: "Elphino Theme Concepts", description: "Explore state-inspired Elphino artwork as individual premium-cotton designs." };
 
 const concepts = [
   { name: "Urban Legends", copy: "Street vibes. Bold statements.", image: "/assets/elphino/designer-landing/urban-legends.webp", href: "#states" },

@@ -21,6 +21,7 @@ export default async function ElphinoCollectionsPage({ searchParams }: PageProps
   return (
     <main className="min-h-screen overflow-x-clip bg-[#070808] text-white">
       <Header active="Elphino" />
+      <h1 className="sr-only">Elphino Collections</h1>
       <ElphinoOpeningSlide />
       <ElphinoScrollExperience />
       <div id="shop">

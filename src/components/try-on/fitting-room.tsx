@@ -129,9 +129,9 @@ export function FittingRoom({ products }: { products: TryOnProduct[] }) {
 
   return (
     <div className="relative mx-auto w-full max-w-[1400px] px-4 pb-24 pt-28 sm:px-8 lg:pt-36">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.34em] text-[#e5b979]">AI Virtual Try-On</p>
+      <h1 className="text-[11px] font-semibold uppercase tracking-[0.34em] text-[#e5b979]">AI Virtual Try-On</h1>
       <div className="mt-3 flex flex-wrap items-end justify-between gap-3">
-        <h1 className="font-serif text-4xl leading-none text-[#fffdfa] sm:text-5xl">New Arrivals</h1>
+        <h2 className="font-serif text-4xl leading-none text-[#fffdfa] sm:text-5xl">New Arrivals</h2>
         <p className="text-sm text-white/55">{products.length} products · tap the shirt icon to wear it</p>
       </div>
 

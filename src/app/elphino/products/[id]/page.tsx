@@ -16,7 +16,7 @@ type ProductPageProps = { params: Promise<{ id: string }> };
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const { id } = await params;
   const product = await getElphinoProductById(id);
-  return product ? { title: product.name, description: `${product.name} by Elphino. Choose your size, inspect the cotton artwork, and prepare a private virtual try-on preview.` } : { title: "Elphino Product" };
+  return product ? { title: product.name, description: `${product.name}: ${product.designConcept ?? "Elphino original artwork"} on premium cotton, $${product.price}. Sizes ${product.sizes[0]}–${product.sizes[product.sizes.length - 1]}, with free virtual try-on.`, openGraph: { images: [product.image] } } : { title: "Elphino Product" };
 }
 
 export default async function ElphinoProductPage({ params }: ProductPageProps) {

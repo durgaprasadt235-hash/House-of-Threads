@@ -5,7 +5,7 @@ import { FittingRoom } from "@/components/try-on/fitting-room";
 import { elphinoProducts } from "@/data/elphino-products";
 
 export const metadata: Metadata = {
-  title: "AI Virtual Try-On — The Outfit Co.",
+  title: "AI Virtual Try-On",
   description: "See how Elphino pieces look on you before you buy, in the AI fitting room.",
 };
 

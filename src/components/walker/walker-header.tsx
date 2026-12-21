@@ -6,7 +6,7 @@ import { Heart, Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import { useState } from "react";
 
 const nav = [
-  ["Home", "/"], ["Men", "#shop-by-category"], ["Collections", "#shop-by-category"],
+  ["Home", "/"], ["Men", "/walker#shop-by-category"], ["Collections", "/walker/collections"],
   ["Elphino", "/elphino/collections"], ["The Walker Company", "/walker"], ["Stories", "/#stories"],
 ] as const;
 

@@ -19,8 +19,11 @@ const editorialSerif = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  title: { default: "The Outfit Co.", template: "%s | The Outfit Co." },
+  metadataBase: new URL("https://theoutfitco.online"),
+  title: { default: "The Outfit Co. | Elphino & The Walker Company", template: "%s | The Outfit Co." },
   description: "Everyday & Beyond. Discover Elphino and The Walker Company.",
+  openGraph: { type: "website", siteName: "The Outfit Co.", url: "https://theoutfitco.online", images: ["/images/home/elphino-hero.png"] },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
