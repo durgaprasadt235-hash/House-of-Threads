@@ -45,16 +45,17 @@ export default function BotanicaCollectionPage() {
             ))}
           </nav>
 
+          <div className="mt-12 grid grid-cols-1 gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
           {sections.map((section) => {
             const items = botanicaProducts.filter((product) => product.category === section.category);
             if (items.length === 0) return null;
             return (
-              <section aria-labelledby={`${section.anchor}-title`} className="mt-12 scroll-mt-28" id={section.anchor} key={section.anchor}>
+              <section aria-labelledby={`${section.anchor}-title`} className="min-w-0 scroll-mt-28" id={section.anchor} key={section.anchor}>
                 <div className="flex items-baseline justify-between gap-4 border-b border-black/15 pb-3">
-                  <h2 className="font-serif text-3xl sm:text-4xl" id={`${section.anchor}-title`}>{section.title}</h2>
+                  <h2 className="font-serif text-3xl" id={`${section.anchor}-title`}>{section.title}</h2>
                   <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-black/50">{items.length} {items.length === 1 ? "design" : "designs"}</p>
                 </div>
-                <div className="mt-6 grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="mt-6 grid grid-cols-1 gap-y-10">
                   {items.map((product, index) => (
                     <BotanicaProductCard key={product.id} priority={index === 0 && section.anchor === "round-neck"} product={{ id: product.id, name: product.name, price: product.price, colors: product.colors, colorImages: product.colorImages ?? {}, colorBackImages: product.colorBackImages ?? {}, image: product.image, backImage: product.backImage, galleryCount: 2 + (product.detailImages?.length ?? 0) }} />
                   ))}
@@ -62,6 +63,7 @@ export default function BotanicaCollectionPage() {
               </section>
             );
           })}
+          </div>
         </div>
       </section>
       <SiteFooter />
