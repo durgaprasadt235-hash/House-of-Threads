@@ -7,7 +7,8 @@ import { useState } from "react";
 
 import { colorHex } from "@/data/elphino-constants";
 
-type BotanicaCardProduct = {
+export type BotanicaCardProduct = {
+  categoryLabel: string;
   id: string;
   name: string;
   price: number;
@@ -36,7 +37,7 @@ export function BotanicaProductCard({ product, priority = false }: { product: Bo
         <span className="pointer-events-none absolute left-3 top-3 bg-black px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-white">{product.galleryCount} images</span>
       </div>
       <div className="pt-4">
-        <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-[#99651f]">Botanica · {product.colors.length} colorways</p>
+        <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-[#99651f]">{product.categoryLabel} · {product.colors.length} {product.colors.length === 1 ? "color" : "colors"}</p>
         <div className="mt-1 flex items-start justify-between gap-3">
           <div>
             <h3 className="text-base font-medium"><Link className="inline-block py-2 underline-offset-4 hover:underline" href={href}>{product.name}</Link></h3>
