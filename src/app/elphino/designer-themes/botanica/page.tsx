@@ -9,7 +9,7 @@ import { elphinoProducts } from "@/data/elphino-products";
 
 export const metadata: Metadata = {
   title: "Botanica Collection | Elphino",
-  description: "Elphino Botanica: a tropical leaf round neck, a pine forest button-up shirt and a tropical leaf hoodie, each in five colorways with artwork tuned to every shade.",
+  description: "Elphino Botanica: Tropical Leaf, Pine Forest and Tree Rings designs as round necks, button-up shirts and hoodies, $25 each, with artwork tuned to every color.",
 };
 
 const sections = [
@@ -34,9 +34,9 @@ export default function BotanicaCollectionPage() {
             <div>
               <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#a66d27]">Leaf · forest · canopy</p>
               <h1 className="mt-2 font-serif text-[clamp(3.7rem,8vw,7rem)] leading-none">Botanica</h1>
-              <p className="mt-3 text-sm uppercase tracking-[0.18em] text-black/50">Round neck · shirt · hoodie · five colorways each</p>
+              <p className="mt-3 text-sm uppercase tracking-[0.18em] text-black/50">Three designs · round necks, shirts and hoodies</p>
             </div>
-            <p className="max-w-md text-sm leading-6 text-black/65">Inspired by nature, made for pure comfort. Pick a color on any piece and the artwork changes with it, deep green on light cotton and soft ivory on dark. Open a piece to see the front, back, fabric and construction details.</p>
+            <p className="max-w-md text-sm leading-6 text-black/65">Inspired by nature, made for pure comfort. Pick a color on any piece and the artwork changes with it, dark on light cotton and soft ivory on dark. Open a piece to see the front, back, fabric and construction details.</p>
           </div>
 
           <nav aria-label="Botanica categories" className="mt-6 flex flex-wrap gap-2">

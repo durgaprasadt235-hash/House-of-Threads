@@ -138,53 +138,35 @@ const botanicaProducts: ElphinoProduct[] = [
 
 const botanicaColors = ["Ivory", "Sand Beige", "Forest Green", "Charcoal Black", "Space Navy"] as const;
 const botanicaSlug: Record<(typeof botanicaColors)[number], string> = { Ivory: "ivory", "Sand Beige": "sand-beige", "Forest Green": "forest-green", "Charcoal Black": "charcoal-black", "Space Navy": "space-navy" };
-function botanicaMedia(folder: string) {
+type BotanicaColor = (typeof botanicaColors)[number];
+function botanicaMedia(folder: string, colors: readonly BotanicaColor[] = botanicaColors, labels: string[] = []) {
   const base = `/assets/elphino/designer-themes/botanica-v2/${folder}`;
+  const first = botanicaSlug[colors[0]];
   return {
-    colors: [...botanicaColors],
-    image: `${base}/ivory-front.webp`,
-    backImage: `${base}/ivory-back.webp`,
-    colorImages: Object.fromEntries(botanicaColors.map((color) => [color, `${base}/${botanicaSlug[color]}-front.webp`])),
-    colorBackImages: Object.fromEntries(botanicaColors.map((color) => [color, `${base}/${botanicaSlug[color]}-back.webp`])),
+    colors: [...colors],
+    image: `${base}/${first}-front.webp`,
+    backImage: `${base}/${first}-back.webp`,
+    colorImages: Object.fromEntries(colors.map((color) => [color, `${base}/${botanicaSlug[color]}-front.webp`])),
+    colorBackImages: Object.fromEntries(colors.map((color) => [color, `${base}/${botanicaSlug[color]}-back.webp`])),
+    detailImages: labels.map((label, index) => ({ src: `${base}/detail-${index + 1}.webp`, label })),
   };
 }
+const botanicaBase = { sizes: ["S", "M", "L", "XL", "XXL"], fit: "Regular" as const, price: 25, style: "Designer", collection: "botanica", designTechnique: "Screen Print" as const, status: "NEW" as const, inStock: true };
 
 // Botanica collection: one product per category, each available in five colorways.
 const botanicaCollectionProducts: ElphinoProduct[] = [
-  {
-    id: "elphino-botanica-tropical-leaf-tee", name: "Elphino Tropical Leaf Round Neck", category: "Round Necks", style: "Graphic", price: 24, sizes: ["S", "M", "L", "XL", "XXL"], fit: "Regular",
-    ...botanicaMedia("tee"),
-    detailImages: [
-      { src: "/assets/elphino/designer-themes/botanica-v2/tee/detail-1.webp", label: "Yarn and material" },
-      { src: "/assets/elphino/designer-themes/botanica-v2/tee/detail-2.webp", label: "Inside construction" },
-      { src: "/assets/elphino/designer-themes/botanica-v2/tee/detail-3.webp", label: "Complete showcase" },
-    ],
-    collection: "botanica", designConcept: "Botanica · Tropical Leaf", designTechnique: "Screen Print",
-    description: "Monstera and palm leaves wrap the front and back of a soft round neck in a combed cotton blend (80% cotton, 20% polyester) with a loopback terry inside.",
-    status: "NEW", inStock: true, createdRank: 40,
-  },
-  {
-    id: "elphino-botanica-pine-forest-shirt", name: "Elphino Pine Forest Button-Up Shirt", category: "Shirts", style: "Designer", price: 24, sizes: ["S", "M", "L", "XL", "XXL"], fit: "Regular",
-    ...botanicaMedia("shirt"),
-    detailImages: [
-      { src: "/assets/elphino/designer-themes/botanica-v2/shirt/detail-1.webp", label: "Fabric, yarn and inside" },
-      { src: "/assets/elphino/designer-themes/botanica-v2/shirt/detail-2.webp", label: "Complete showcase" },
-    ],
-    collection: "botanica", designConcept: "Botanica · Pine Forest", designTechnique: "Screen Print",
-    description: "A pine forest skyline rises from the hem of a short-sleeve button-up in cotton poplin, woven from combed compact ring-spun cotton with premium buttons.",
-    status: "NEW", inStock: true, createdRank: 39,
-  },
-  {
-    id: "elphino-botanica-tropical-leaf-hoodie", name: "Elphino Tropical Leaf Hoodie", category: "Hoodies", style: "Designer", price: 40, sizes: ["S", "M", "L", "XL", "XXL"], fit: "Regular",
-    ...botanicaMedia("hoodie"),
-    detailImages: [
-      { src: "/assets/elphino/designer-themes/botanica-v2/hoodie/detail-1.webp", label: "Fabric, blend and inside" },
-      { src: "/assets/elphino/designer-themes/botanica-v2/hoodie/detail-2.webp", label: "Cuff engineering" },
-    ],
-    collection: "botanica", designConcept: "Botanica · Tropical Leaf", designTechnique: "Screen Print",
-    description: "Premium three-end French terry in 100% combed compact ring-spun cotton (300 ± 15 GSM) with an unbrushed loopback interior and double-layer 2x2 rib cuffs (95% cotton, 5% spandex).",
-    status: "NEW", inStock: true, createdRank: 38,
-  },
+  // Round necks
+  { ...botanicaBase, id: "elphino-botanica-tropical-leaf-tee", name: "Elphino Tropical Leaf Round Neck", category: "Round Necks", ...botanicaMedia("tee", botanicaColors, ["Yarn and material", "Inside construction", "Complete showcase"]), designConcept: "Botanica · Tropical Leaf", description: "Monstera and palm leaves wrap the front and back of a soft round neck in a combed cotton blend (80% cotton, 20% polyester) with a loopback terry inside.", createdRank: 49 },
+  { ...botanicaBase, id: "elphino-botanica-pine-forest-tee", name: "Elphino Pine Forest Round Neck", category: "Round Necks", ...botanicaMedia("pine-tee", botanicaColors, ["Fabric, yarn and inside", "Complete showcase"]), designConcept: "Botanica · Pine Forest", description: "A pine forest skyline rises from the hem, front and back, on a soft cotton-blend round neck (80% cotton, 20% polyester) with a combed ring-spun yarn and loopback terry inside.", createdRank: 48 },
+  { ...botanicaBase, id: "elphino-botanica-tree-rings-tee", name: "Elphino Tree Rings Round Neck", category: "Round Necks", ...botanicaMedia("rings-tee", ["Charcoal Black", "Ivory", "Sand Beige", "Forest Green", "Space Navy"], ["Yarn, blend, inside and outside", "Fabric and construction"]), designConcept: "Botanica · Tree Rings", description: "Growth, time, resilience. A cross-section of tree rings sweeps across the front and back of a premium combed cotton single jersey round neck.", createdRank: 47 },
+  // Shirts
+  { ...botanicaBase, id: "elphino-botanica-pine-forest-shirt", name: "Elphino Pine Forest Button-Up Shirt", category: "Shirts", ...botanicaMedia("shirt", botanicaColors, ["Fabric, yarn and inside", "Complete showcase"]), designConcept: "Botanica · Pine Forest", description: "A pine forest skyline rises from the hem of a short-sleeve button-up in cotton poplin, woven from combed compact ring-spun cotton with premium buttons.", createdRank: 46 },
+  { ...botanicaBase, id: "elphino-botanica-tropical-leaf-shirt", name: "Elphino Tropical Leaf Button-Up Shirt", category: "Shirts", ...botanicaMedia("leaf-shirt", ["Ivory", "Sand Beige"], ["Product details", "Complete showcase"]), designConcept: "Botanica · Tropical Leaf", description: "An all-over tropical leaf print on a breathable 100% cotton poplin camp shirt with a chest pocket carrying the embroidered Elphino mark.", createdRank: 45 },
+  { ...botanicaBase, id: "elphino-botanica-tree-rings-shirt", name: "Elphino Tree Rings Button-Up Shirt", category: "Shirts", ...botanicaMedia("rings-shirt", ["Charcoal Black", "Ivory", "Sand Beige", "Forest Green", "Space Navy"], ["Yarn, blend, inside and outside", "Fabric and construction"]), designConcept: "Botanica · Tree Rings", description: "A tree-ring cross-section on a textured 100% cotton dobby button-up with a relaxed fit, chest pocket and side vents at the hem.", createdRank: 44 },
+  // Hoodies
+  { ...botanicaBase, id: "elphino-botanica-tropical-leaf-hoodie", name: "Elphino Tropical Leaf Hoodie", category: "Hoodies", ...botanicaMedia("hoodie", botanicaColors, ["Fabric, blend and inside", "Cuff engineering"]), designConcept: "Botanica · Tropical Leaf", description: "Premium three-end French terry in 100% combed compact ring-spun cotton (300 ± 15 GSM) with an unbrushed loopback interior and double-layer 2x2 rib cuffs (95% cotton, 5% spandex).", createdRank: 43 },
+  { ...botanicaBase, id: "elphino-botanica-pine-forest-hoodie", name: "Elphino Pine Forest Hoodie", category: "Hoodies", ...botanicaMedia("pine-hoodie", ["Forest Green", "Ivory", "Sand Beige", "Charcoal Black", "Space Navy"], ["Fabric and construction", "Complete showcase"]), designConcept: "Botanica · Pine Forest", description: "A pine forest skyline on premium three-end French terry in 100% combed compact ring-spun cotton (300 ± 15 GSM) with an unbrushed loopback interior and 2x2 rib cuffs.", createdRank: 42 },
+  { ...botanicaBase, id: "elphino-botanica-tree-rings-hoodie", name: "Elphino Tree Rings Hoodie", category: "Hoodies", ...botanicaMedia("rings-hoodie", ["Charcoal Black", "Ivory", "Sand Beige", "Forest Green", "Space Navy"], ["Fabric engineering", "Construction and cuff details"]), designConcept: "Botanica · Tree Rings", description: "A tree-ring cross-section across the front and back of a hoodie in textured cotton dobby with a vertical ripple, soft inside and rib cuffs.", createdRank: 41 },
 ];
 
 const stateRoundNeckProducts: ElphinoProduct[] = stateRoundNeckDesigns.map((design, index) => ({
