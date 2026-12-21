@@ -41,6 +41,10 @@ A `PuzzleCollection` belongs to a merchandise collection and has separate final 
 
 After a confirmed order, a server service will inspect purchased items and create `CustomerPuzzleProgress` records. The unique `(userId, pieceId)` constraint prevents duplicate unlocks. Each unlock references its source `OrderItem` for auditability. No public endpoint will accept an instruction to unlock a piece directly.
 
+### Elphino draw-at-scan model
+
+Elphino products are tagged with a theme (`QRCode.puzzleId`) but no piece. The piece is drawn with a cryptographically secure RNG the first time the code is scanned, inside a serializable transaction that row-locks the QR record (`src/services/puzzle.ts`). Repeats are stored as `PuzzleDuplicate` and earn store credit. Reward thresholds live in one place (`src/lib/puzzle/rules.ts`): choose remaining pieces at 6/8, final piece free at 7/8, and a hamper, next-theme discount and Fashion Journey invitation at 8/8. `FashionJourneyEntry` stores the customer's photos and story with an explicit consent timestamp. A browser-only demo lives at `/elphino/puzzles`.
+
 ## QR system
 
 QR records store a hash of a cryptographically random token, not a predictable ID or plaintext secret. Codes can reference products, pieces, and orders and track activation, redemption identity, and expiry. Future redemption will hash the submitted token, lock the matching row, validate state and ownership rules, and complete the update transactionally.

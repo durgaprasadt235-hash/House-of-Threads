@@ -64,6 +64,22 @@ enum RewardStatus {
   CANCELLED
 }
 
+enum RewardType {
+  GENERAL
+  CHOOSE_REMAINING
+  FREE_FINAL_PIECE
+  THEME_COMPLETE
+  NEXT_THEME_DISCOUNT
+  DUPLICATE_CREDIT
+}
+
+enum JourneyStatus {
+  SUBMITTED
+  APPROVED
+  PUBLISHED
+  DECLINED
+}
+
 enum CouponType {
   PERCENTAGE
   FIXED_AMOUNT
@@ -85,6 +101,8 @@ model User {
   rewards         Reward[]
   puzzleProgress  CustomerPuzzleProgress[]
   redeemedQRCodes QRCode[]                 @relation("RedeemedBy")
+  duplicates      PuzzleDuplicate[]
+  journeys        FashionJourneyEntry[]
 }
 
 model Brand {
@@ -346,21 +364,25 @@ model Coupon {
 }
 
 model Reward {
-  id          String       @id @default(cuid())
+  id          String            @id @default(cuid())
   userId      String
-  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user        User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type        RewardType        @default(GENERAL)
+  puzzleId    String?
+  puzzle      PuzzleCollection? @relation(fields: [puzzleId], references: [id], onDelete: SetNull)
   name        String
   description String?
-  status      RewardStatus @default(PENDING)
-  points      Int          @default(0)
-  code        String?      @unique
+  status      RewardStatus      @default(PENDING)
+  points      Int               @default(0)
+  code        String?           @unique
   availableAt DateTime?
   redeemedAt  DateTime?
   expiresAt   DateTime?
-  createdAt   DateTime     @default(now())
-  updatedAt   DateTime     @updatedAt
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
 
   @@index([userId, status])
+  @@index([userId, puzzleId, type])
 }
 
 model PuzzleCollection {
@@ -372,24 +394,30 @@ model PuzzleCollection {
   description     String?
   finalArtworkUrl String
   rewardName      String?
+  piecesRequired  Int                      @default(8)
   isActive        Boolean                  @default(false)
   pieces          PuzzlePiece[]
   progress        CustomerPuzzleProgress[]
+  qrCodes         QRCode[]
+  duplicates      PuzzleDuplicate[]
+  rewards         Reward[]
+  journeys        FashionJourneyEntry[]
   createdAt       DateTime                 @default(now())
   updatedAt       DateTime                 @updatedAt
 }
 
 model PuzzlePiece {
-  id        String                   @id @default(cuid())
-  puzzleId  String
-  puzzle    PuzzleCollection         @relation(fields: [puzzleId], references: [id], onDelete: Cascade)
-  name      String
-  imageUrl  String
-  position  Int
-  mappings  ProductPuzzleMapping[]
-  progress  CustomerPuzzleProgress[]
-  qrCodes   QRCode[]
-  createdAt DateTime                 @default(now())
+  id         String                   @id @default(cuid())
+  puzzleId   String
+  puzzle     PuzzleCollection         @relation(fields: [puzzleId], references: [id], onDelete: Cascade)
+  name       String
+  imageUrl   String
+  position   Int
+  mappings   ProductPuzzleMapping[]
+  progress   CustomerPuzzleProgress[]
+  qrCodes    QRCode[]
+  duplicates PuzzleDuplicate[]
+  createdAt  DateTime                 @default(now())
 
   @@unique([puzzleId, position])
 }
@@ -414,8 +442,10 @@ model CustomerPuzzleProgress {
   puzzle      PuzzleCollection @relation(fields: [puzzleId], references: [id], onDelete: Cascade)
   pieceId     String
   piece       PuzzlePiece      @relation(fields: [pieceId], references: [id], onDelete: Cascade)
-  orderItemId String
-  orderItem   OrderItem        @relation(fields: [orderItemId], references: [id])
+  orderItemId String?
+  orderItem   OrderItem?       @relation(fields: [orderItemId], references: [id])
+  qrCodeId    String?          @unique
+  qrCode      QRCode?          @relation(fields: [qrCodeId], references: [id], onDelete: SetNull)
   unlockedAt  DateTime         @default(now())
 
   @@unique([userId, pieceId])
@@ -423,21 +453,62 @@ model CustomerPuzzleProgress {
 }
 
 model QRCode {
-  id           String       @id @default(cuid())
-  tokenHash    String       @unique
+  id           String                  @id @default(cuid())
+  tokenHash    String                  @unique
   productId    String?
-  product      Product?     @relation(fields: [productId], references: [id], onDelete: SetNull)
+  product      Product?                @relation(fields: [productId], references: [id], onDelete: SetNull)
+  // Theme is known when the tag is printed; the piece is drawn at first scan.
+  puzzleId     String?
+  puzzle       PuzzleCollection?       @relation(fields: [puzzleId], references: [id], onDelete: SetNull)
   pieceId      String?
-  piece        PuzzlePiece? @relation(fields: [pieceId], references: [id], onDelete: SetNull)
+  piece        PuzzlePiece?            @relation(fields: [pieceId], references: [id], onDelete: SetNull)
+  orderItemId  String?
   orderId      String?
-  order        Order?       @relation(fields: [orderId], references: [id], onDelete: SetNull)
-  isActive     Boolean      @default(true)
+  order        Order?                  @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  isActive     Boolean                 @default(true)
   redeemedAt   DateTime?
   redeemedById String?
-  redeemedBy   User?        @relation("RedeemedBy", fields: [redeemedById], references: [id], onDelete: SetNull)
+  redeemedBy   User?                   @relation("RedeemedBy", fields: [redeemedById], references: [id], onDelete: SetNull)
   expiresAt    DateTime?
-  createdAt    DateTime     @default(now())
+  createdAt    DateTime                @default(now())
+  unlock       CustomerPuzzleProgress?
+  duplicate    PuzzleDuplicate?
 
   @@index([productId])
+  @@index([puzzleId])
   @@index([redeemedById])
+}
+
+model PuzzleDuplicate {
+  id        String           @id @default(cuid())
+  userId    String
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  puzzleId  String
+  puzzle    PuzzleCollection @relation(fields: [puzzleId], references: [id], onDelete: Cascade)
+  pieceId   String
+  piece     PuzzlePiece      @relation(fields: [pieceId], references: [id], onDelete: Cascade)
+  qrCodeId  String           @unique
+  qrCode    QRCode           @relation(fields: [qrCodeId], references: [id], onDelete: Cascade)
+  createdAt DateTime         @default(now())
+
+  @@index([userId, puzzleId])
+}
+
+/// A customer's 8-piece story for the weekly Fashion Journey feature.
+model FashionJourneyEntry {
+  id             String           @id @default(cuid())
+  userId         String
+  user           User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  puzzleId       String
+  puzzle         PuzzleCollection @relation(fields: [puzzleId], references: [id], onDelete: Cascade)
+  photos         Json
+  story          String
+  consentGivenAt DateTime
+  status         JourneyStatus    @default(SUBMITTED)
+  publishedAt    DateTime?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  @@unique([userId, puzzleId])
+  @@index([status, publishedAt])
 }
