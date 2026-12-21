@@ -10,7 +10,7 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-stone-50 text-stone-950">
       <section className="mx-auto flex min-h-[72vh] max-w-6xl flex-col justify-between px-6 py-10 sm:px-10 sm:py-16">
-        <p className="text-xs font-semibold uppercase tracking-[0.32em]">House of Threads</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.32em]">The Outfit Co</p>
         <div className="max-w-4xl py-24">
           <p className="mb-6 text-sm uppercase tracking-[0.24em] text-stone-500">
             Elphino · The Walker Company

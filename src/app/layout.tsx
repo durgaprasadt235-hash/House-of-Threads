@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: { default: "House of Threads", template: "%s | House of Threads" },
-  description: "Elphino and The Walker Company, together under one house.",
+  title: { default: "The Outfit Co", template: "%s | The Outfit Co" },
+  description: "Elphino and The Walker Company, together under The Outfit Co.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

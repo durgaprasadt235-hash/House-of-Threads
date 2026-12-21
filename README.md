@@ -1,6 +1,8 @@
-# House of Threads
+# The Outfit Co
 
-House of Threads is one multi-brand commerce platform for **Elphino** and **The Walker Company**. Both brands share customer accounts, cart, checkout, orders, payments, inventory, rewards, administration, and analytics.
+> Formerly named House of Threads. The GitHub repository and Vercel project keep the `House-of-Threads` name; the public brand is The Outfit Co.
+
+The Outfit Co is one multi-brand commerce platform for **Elphino** and **The Walker Company**. Both brands share customer accounts, cart, checkout, orders, payments, inventory, rewards, administration, and analytics.
 
 Phases 1 and 2 establish the application and database foundation. Storefront, authentication, checkout, admin, and loyalty features intentionally remain for later phases.
 
