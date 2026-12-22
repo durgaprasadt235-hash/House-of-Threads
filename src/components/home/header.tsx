@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { Monogram } from "@/components/home/monogram";
+import { useBag } from "@/lib/bag/store";
 
 const navigation = [
   { label: "Men", href: "/elphino/collections" },
@@ -23,6 +24,7 @@ const elphinoNavigation = [
 ];
 
 export function Header({ active }: { active?: string }) {
+  const { count: bagCount } = useBag();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [elphinoOpen, setElphinoOpen] = useState(false);
@@ -87,10 +89,10 @@ export function Header({ active }: { active?: string }) {
           <IconButton label="Search"><Search /></IconButton>
           <IconButton label="Account"><UserRound /></IconButton>
           <span className="hidden sm:inline-flex"><IconButton label="Wishlist"><Heart /></IconButton></span>
-          <IconButton label="Shopping bag">
+          <Link aria-label={`Shopping bag, ${bagCount} ${bagCount === 1 ? "item" : "items"}`} className={iconClass} href="/bag">
             <ShoppingBag />
-            <span className="absolute right-0 top-1 grid size-5 place-items-center rounded-full bg-[#d5a25d] text-[10px] font-semibold text-black">0</span>
-          </IconButton>
+            <span className="absolute right-0 top-1 grid size-5 place-items-center rounded-full bg-[#d5a25d] text-[10px] font-semibold text-black">{bagCount > 99 ? "99+" : bagCount}</span>
+          </Link>
           <button aria-expanded={menuOpen} aria-label={menuOpen ? "Close menu" : "Open menu"} className="ml-1 grid size-11 place-items-center text-white transition-colors hover:text-[#d5a25d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d5a25d] lg:hidden" onClick={() => setMenuOpen((open) => !open)} type="button">
             {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -112,6 +114,8 @@ export function Header({ active }: { active?: string }) {
   );
 }
 
+const iconClass = "relative grid size-10 place-items-center text-white/90 transition-colors duration-300 hover:text-[#d5a25d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d5a25d] [&_svg]:size-[19px] [&_svg]:stroke-[1.5]";
+
 function IconButton({ children, label }: { children: React.ReactNode; label: string }) {
-  return <button aria-label={label} className="relative grid size-10 place-items-center text-white/90 transition-colors duration-300 hover:text-[#d5a25d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d5a25d] [&_svg]:size-[19px] [&_svg]:stroke-[1.5]" type="button">{children}</button>;
+  return <button aria-label={label} className={iconClass} type="button">{children}</button>;
 }

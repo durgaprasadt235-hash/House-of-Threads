@@ -7,6 +7,7 @@ import { useRouter, usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ChangeEvent, type MouseEvent, type PointerEvent } from "react";
 
 import { colorHex } from "@/data/elphino-constants";
+import { addToBag } from "@/lib/bag/store";
 import type { StorefrontProductDto } from "@/services/types";
 
 export function ProductExperience({ product }: { product: StorefrontProductDto }) {
@@ -15,6 +16,12 @@ export function ProductExperience({ product }: { product: StorefrontProductDto }
   const [color, setColor] = useState(product.colors[0] ?? "");
   const [tryOnOpen, setTryOnOpen] = useState(false);
   const [added, setAdded] = useState(false);
+  const variant = product.variants.find((item) => item.size === size && item.color === color);
+  const available = product.inStock && (!size || Boolean(variant?.isAvailable));
+  const handleAdd = () => {
+    addToBag({ productId: product.id, name: product.name, price: product.price, image: product.colorImages?.[color] || product.image, color, size });
+    setAdded(true);
+  };
 
   return (
     <section className="px-5 pb-20 pt-[106px] sm:px-8 lg:px-12 lg:pb-28 lg:pt-[132px]">
@@ -36,18 +43,19 @@ export function ProductExperience({ product }: { product: StorefrontProductDto }
 
             <fieldset className="mt-8 border-t border-black/15 pt-6">
               <legend className="text-[11px] font-semibold uppercase tracking-[0.16em]">Color <span className="ml-2 font-normal normal-case tracking-normal text-black/55">{color}</span></legend>
-              <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">{product.colors.map((value, index) => <button aria-label={`Select ${value}`} aria-pressed={color === value} className={`flex min-h-14 items-center gap-3 border px-3 text-left transition-colors ${color === value ? "border-black bg-black text-white" : "border-black/20"}`} key={value} onClick={() => setColor(value)} type="button"><span className="size-7 shrink-0 rounded-full border border-current/20" style={{ background: colorHex[value] }} /><span><span className="block text-[10px] font-semibold uppercase tracking-[0.1em]">{value}</span>{index === 0 ? <span className="mt-0.5 block text-[8px] uppercase tracking-[0.1em] opacity-65">Recommended</span> : null}</span></button>)}</div>
+              <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">{product.colors.map((value, index) => <button aria-label={`Select ${value}`} aria-pressed={color === value} className={`flex min-h-14 items-center gap-3 border px-3 text-left transition-colors ${color === value ? "border-black bg-black text-white" : "border-black/20"}`} key={value} onClick={() => { setColor(value); setAdded(false); }} type="button"><span className="size-7 shrink-0 rounded-full border border-current/20" style={{ background: colorHex[value] }} /><span><span className="block text-[10px] font-semibold uppercase tracking-[0.1em]">{value}</span>{index === 0 ? <span className="mt-0.5 block text-[8px] uppercase tracking-[0.1em] opacity-65">Recommended</span> : null}</span></button>)}</div>
               {product.poloDesign || product.colorBackImages ? <p className="mt-3 max-w-lg text-xs leading-5 text-black/55">Each colorway uses adjusted artwork threads and print tones so the design remains clear on the selected cotton base.</p> : null}
             </fieldset>
 
             <fieldset className="mt-7 border-t border-black/15 pt-6">
               <legend className="text-[11px] font-semibold uppercase tracking-[0.16em]">Select standard size</legend>
-              <div className="mt-4 flex flex-wrap gap-2">{product.sizes.map((value) => <button aria-pressed={size === value} className={`min-h-11 min-w-12 border px-3 text-[11px] font-semibold ${size === value ? "border-black bg-black text-white" : "border-black/25"}`} key={value} onClick={() => setSize(value)} type="button">{value}</button>)}</div>
+              <div className="mt-4 flex flex-wrap gap-2">{product.sizes.map((value) => <button aria-pressed={size === value} className={`min-h-11 min-w-12 border px-3 text-[11px] font-semibold ${size === value ? "border-black bg-black text-white" : "border-black/25"}`} key={value} onClick={() => { setSize(value); setAdded(false); }} type="button">{value}</button>)}</div>
             </fieldset>
 
             <button className="mt-7 flex min-h-20 w-full items-center gap-4 border-y border-black/15 py-3 text-left" onClick={() => setTryOnOpen(true)} type="button"><span className="grid size-11 shrink-0 place-items-center rounded-full bg-black text-white"><Sparkles className="size-4" /></span><span><span className="block text-[11px] font-semibold uppercase tracking-[0.16em]">Virtual try-on <span className="text-[#8f3047]">Free beta</span></span><span className="mt-1 block text-xs leading-5 text-black/55">Upload your photo and preview this piece. Limited generation access.</span></span><span className="ml-auto text-lg">→</span></button>
 
-            <button className="mt-7 min-h-14 w-full bg-black px-6 text-xs font-semibold uppercase tracking-[0.2em] text-white disabled:cursor-not-allowed disabled:bg-black/35" disabled={!size || !product.inStock} onClick={() => { setAdded(true); setTimeout(() => setAdded(false), 2200); }} type="button">{added ? "Added to bag" : product.inStock ? size ? "Add to bag" : "Select a size" : "Out of stock"}</button>
+            <button className="mt-7 min-h-14 w-full bg-black px-6 text-xs font-semibold uppercase tracking-[0.2em] text-white disabled:cursor-not-allowed disabled:bg-black/35" disabled={!size || !available} onClick={handleAdd} type="button">{!available ? "Out of stock" : size ? "Add to bag" : "Select a size"}</button>
+            <div aria-live="polite">{added ? <p className="mt-3 flex min-h-12 items-center justify-between gap-4 border border-black/20 px-4 text-sm"><span className="flex items-center gap-2"><Check className="size-4 shrink-0" /> Added to your bag</span><Link className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4" href="/bag">View bag</Link></p> : null}</div>
             <button className="mt-3 flex min-h-12 w-full items-center justify-center gap-3 border border-black/25 text-[11px] font-semibold uppercase tracking-[0.15em]" type="button"><Heart className="size-4" /> Save to wishlist</button>
           </div>
         </div>

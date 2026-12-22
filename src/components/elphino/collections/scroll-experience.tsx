@@ -9,14 +9,14 @@ const INK = "#1b1712";
 const GOLD = "#b67f3a";
 
 const pieces = [
-  { id: "hoodie-rust", name: "Hoodie", colorway: "in Rust", category: "Hoodies", note: "Heavyweight warmth with a tailored spine.", image: "/images/elphino/collections/product-hoodie-rust-v3.png", alt: "Man in a rust Elphino hoodie" },
-  { id: "tee-cream", name: "Artwork Tee", colorway: "in Pearl", category: "Round Necks", note: "Gallery print on a clean cream canvas.", image: "/images/elphino/collections/product-tee-cream-v3.png", alt: "Man in a cream Elphino artwork tee" },
-  { id: "polo-sage", name: "Polo", colorway: "in Sage", category: "Polos", note: "Quiet luxury, edited to what matters.", image: "/images/elphino/collections/product-polo-sage-v3.png", alt: "Man in a sage Elphino polo" },
-  { id: "tee-cobalt", name: "Artwork Tee", colorway: "in Cobalt", category: "Round Necks", note: "Graphic energy, cut clean.", image: "/images/elphino/collections/product-tee-cobalt-v3.png", alt: "Man in a cobalt Elphino artwork tee" },
-  { id: "shirt-teal", name: "Statement Shirt", colorway: "in Teal", category: "Shirts", note: "Collar sharp, colour unapologetic.", image: "/images/elphino/collections/product-shirt-teal-v3.png", alt: "Man in a teal Elphino statement shirt" },
-  { id: "shirt-yellow", name: "Statement Shirt", colorway: "in Solar", category: "Shirts", note: "Sunlight, tailored. Impossible to ignore.", image: "/images/elphino/collections/product-shirt-yellow-v3.png", alt: "Man in a yellow Elphino statement shirt" },
-  { id: "botanica", name: "Designer Piece", colorway: "in Botanica", category: "Designer", note: "Limited run. No repeats.", image: "/assets/elphino/designer-landing/botanica.webp", alt: "Elphino Botanica designer piece" },
-  { id: "cosmic", name: "Designer Piece", colorway: "in Cosmic", category: "Designer", note: "A journey you can wear.", image: "/assets/elphino/designer-landing/cosmic-journey.webp", alt: "Elphino Cosmic Journey designer piece" },
+  { id: "hoodie-rust", href: "/elphino/products/dev-hoodie-01", name: "Hoodie", colorway: "in Rust", category: "Hoodies", note: "Heavyweight warmth with a tailored spine.", image: "/images/elphino/collections/product-hoodie-rust-v3.png", alt: "Man in a rust Elphino hoodie" },
+  { id: "tee-cream", href: "/elphino/products/dev-tee-01", name: "Artwork Tee", colorway: "in Pearl", category: "Round Necks", note: "Gallery print on a clean cream canvas.", image: "/images/elphino/collections/product-tee-cream-v3.png", alt: "Man in a cream Elphino artwork tee" },
+  { id: "polo-sage", href: "/elphino/collections?category=Polos#shop", name: "Polo", colorway: "in Sage", category: "Polos", note: "Quiet luxury, edited to what matters.", image: "/images/elphino/collections/product-polo-sage-v3.png", alt: "Man in a sage Elphino polo" },
+  { id: "tee-cobalt", href: "/elphino/products/dev-tee-02", name: "Artwork Tee", colorway: "in Cobalt", category: "Round Necks", note: "Graphic energy, cut clean.", image: "/images/elphino/collections/product-tee-cobalt-v3.png", alt: "Man in a cobalt Elphino artwork tee" },
+  { id: "shirt-teal", href: "/elphino/products/dev-shirt-02", name: "Statement Shirt", colorway: "in Teal", category: "Shirts", note: "Collar sharp, colour unapologetic.", image: "/images/elphino/collections/product-shirt-teal-v3.png", alt: "Man in a teal Elphino statement shirt" },
+  { id: "shirt-yellow", href: "/elphino/products/dev-shirt-01", name: "Statement Shirt", colorway: "in Solar", category: "Shirts", note: "Sunlight, tailored. Impossible to ignore.", image: "/images/elphino/collections/product-shirt-yellow-v3.png", alt: "Man in a yellow Elphino statement shirt" },
+  { id: "botanica", href: "/elphino/designer-themes/botanica", name: "Designer Piece", colorway: "in Botanica", category: "Designer", note: "Limited run. No repeats.", image: "/assets/elphino/designer-landing/botanica.webp", alt: "Elphino Botanica designer piece" },
+  { id: "cosmic", href: "/elphino/designer-themes/cosmic-journey", name: "Designer Piece", colorway: "in Cosmic", category: "Designer", note: "A journey you can wear.", image: "/assets/elphino/designer-landing/cosmic-journey.webp", alt: "Elphino Cosmic Journey designer piece" },
 ];
 
 function clamp(value: number, min = 0, max = 1) {
@@ -145,7 +145,7 @@ export function ElphinoScrollExperience() {
           <a className="hidden hover:text-black sm:block" href="#rail">The Rail</a>
           <a className="hidden hover:text-black sm:block" href="#shop">Collections</a>
           <Link className="hidden hover:text-black sm:block" href="/try-on">Fitting Room</Link>
-          <a className="text-black" href="#shop">Bag</a>
+          <Link className="text-black" href="/bag">Bag</Link>
         </nav>
       </header>
 
@@ -383,13 +383,13 @@ export function ElphinoScrollExperience() {
                 ))}
               </div>
 
-              <a
+              <Link
                 className="mt-8 flex min-h-14 items-center justify-between rounded-full bg-[#1b1712] px-7 text-[12px] font-semibold uppercase tracking-[0.22em] text-white transition-transform duration-300 hover:-translate-y-0.5"
-                href="#shop"
+                href={pieces[detail].href}
                 onClick={() => setDetail(null)}
               >
-                Add to Bag <span>Shop the piece</span>
-              </a>
+                Shop the piece <ArrowRight aria-hidden="true" className="size-4" />
+              </Link>
               <Link className="mt-4 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-black/60 hover:text-black" href="/try-on">
                 Try it on first <ArrowRight aria-hidden="true" className="size-3.5" />
               </Link>
